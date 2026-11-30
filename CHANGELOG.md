@@ -3,6 +3,16 @@
 
 ## English version
 
+### 0.2.4 — Evidence-linked goal guidance
+
+- Compare a saved goal with recent sport-specific ability and show the evidence, uncertainty, and goal gap. When the target appears beyond current evidence, flag the load concern and offer a conservative seven-day consolidation option before any optional goal change.
+- Explain recommendations with classic training frameworks and recent research, including dates, applicability, and limitations. Alternative goals are suggestions and are never saved automatically.
+
+### 0.2.3 — Sport targets and race-aware guidance
+
+- Save sport-specific targets with the correct units and use only target ranges the athlete entered or confirmed.
+- Capture event sport, date, distance, elevation, priority, and goal time as planning context; derive arithmetic target pace without presenting it as a performance prediction or changing training zones automatically.
+
 ### 0.2.1 — Interpreting training and recovery
 
 - Training reports compare recorded aerobic and anaerobic stimulus, VO₂max estimates, and speed at similar heart rate and duration. They also summarize recorded strength volume and activity energy expenditure.
@@ -73,6 +83,16 @@
 ---
 
 ## 中文版本
+
+### 0.2.4 — 有依据的目标指导
+
+- 将已保存目标与近期专项能力对照，展示判断依据、不确定性和目标差距。若目标超出现有证据支持的范围，标出负荷顾虑，并先提供保守的 7 天巩固选项；只有用户选择后才调整目标。
+- 建议附经典训练框架与近期研究，并注明日期、适用对象和局限。备选目标仅供参考，不会自动保存。
+
+### 0.2.3 — 分项目目标与赛事指导
+
+- 按运动项目保存目标及对应单位，只使用运动者填写或确认过的目标范围。
+- 将赛事项目、日期、距离、爬升、优先级和目标用时作为规划背景；可换算目标配速，但不将其冒充成绩预测，也不自动改变训练区间。
 
 ### 0.2.1 — 训练成效解读与恢复建议
 
