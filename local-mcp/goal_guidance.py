@@ -82,7 +82,7 @@ def _history(activities,as_of):
     return rows,weeks
 
 
-def build_goal_guidance(profile,sport,defaults,safety,activities):
+def build_goal_guidance(profile,sport,defaults,safety,activities,explicit_goal=False):
     original=profile.get('goal','未填写')
     result={'original_goal':original,'gap':None,'load_status':'unknown','original_plan':'未填写原计划距离。',
             'benchmark_note':'尚无近期比赛或测试成绩，日常活动均速不能替代能力测试。',
@@ -91,7 +91,7 @@ def build_goal_guidance(profile,sport,defaults,safety,activities):
             'sources':[{**s,'checked_on':CHECKED_ON} for s in SOURCES],
             'evidence_scope':'定向核对截至2026-11-27的经典资料及2025–2026相关期刊，不是穷尽检索；新候选论文不会自动改写训练规则。',
             'method':'7日安排为低强度巩固模板：不增加近期总时长、频率或最长距离；不是经典书籍原课表，也不承诺按期达标。'}
-    if sport!='running' or profile.get('primary_sport')!='running':
+    if sport!='running' or (profile.get('primary_sport')!='running' and not explicit_goal):
         result['alternative_goal']='本次非长期跑步专项，不换算跑步负荷或套用长跑课表；保留本项目执行指标，需依据该项目的能力测试另行评估目标。'
         result['priorities']=[{'title':'1. 原目标与当前专项边界','items':[('目标',original),('分析',result['alternative_goal'])]},
                               {'title':'2. 更合理的训练与目标建议','items':[('调整',result['alternative_goal'])]}]
