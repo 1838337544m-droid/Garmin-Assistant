@@ -26,15 +26,20 @@ The interactive training dashboard runs locally with `garmin-assistant dashboard
 Select your primary and session sports, submit your current symptoms, and see results on the page.
 The dashboard engine under `garmin_local` retains its own included license.
 
-### Local MCP source / 本地 MCP 完整源码
+### New 90-day workspace / 新版 90 天工作台
 
-The maintained local MCP source, tests and documentation are available in
-[`local-mcp/`](local-mcp/). It is a separate edition; the installers below still install
-the API edition. See [local MCP setup](local-mcp/README.md) and its
-[license](local-mcp/LICENSE) before using or redistributing it.
+The multi-page training workspace, source and tests are published in
+[`local-mcp/`](local-mcp/). Follow the [Windows/Codex installation guide](local-mcp/README.md#从-github-安装到自己的-windows--codex).
+Each user needs their own Garmin Personal API key. This edition is licensed for
+personal and other noncommercial use under [PolyForm Strict 1.0.0](local-mcp/LICENSE);
+commercial use, modifications and redistribution are not permitted by that license.
+The Windows installer in Releases remains the separate API edition and does not
+install this multi-page workspace.
 
-本地 MCP 完整源码、测试和文档现同步至 [`local-mcp/`](local-mcp/)。
-现有安装器仍安装 API 版本；本地 MCP 请参阅目录内说明与许可。
+新版多页训练工作台、完整源码和测试已公开在 [`local-mcp/`](local-mcp/)。
+按[Windows/Codex 安装说明](local-mcp/README.md#从-github-安装到自己的-windows--codex)在本机安装；每位使用者需要自己的 Garmin Personal API 密钥。
+本目录按 [PolyForm Strict 1.0.0](local-mcp/LICENSE) 授权，可供个人及其他非商业用途安装运行；该许可不允许商业使用、修改或再发布。
+Releases 页面里的 Windows 安装器仍是独立 API 版本，不含这套多页工作台。
 
 [English version](#english-version) | [中文版本](#中文版本)
 

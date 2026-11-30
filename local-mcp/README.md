@@ -4,9 +4,11 @@
 
 ## 版权与使用
 
-本仓库原创代码、文档与测试版权归 **1838337544m-droid © 2026** 所有，保留全部权利；
-未经书面许可，不得复制、修改、分发、托管、销售或制作衍生版本。详情见
-[LICENSE](LICENSE)、[COPYRIGHT.md](COPYRIGHT.md) 和 [AUTHORS.md](AUTHORS.md)。
+本目录原创代码、文档与测试版权归 **1838337544m-droid © 2026** 所有，按
+[PolyForm Strict 1.0.0](LICENSE) 授权。个人及其他非商业用途可自行下载、安装和运行；
+不允许修改、再发布、托管、转售或商业使用。商业用途需先取得书面许可。
+这不是 OSI 定义的开源许可证。API 版本根目录的 MIT 许可不适用于本目录。
+版权范围和作者信息见 [COPYRIGHT.md](COPYRIGHT.md) 与 [AUTHORS.md](AUTHORS.md)。
 
 第三方 Python 依赖不属于本项目，仍受其各自许可约束；发布包含依赖的安装包前，
 请按 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 核对所需声明。本项目独立开发，
@@ -16,10 +18,52 @@
 使用 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)，并在 [VERSION_HISTORY.md](VERSION_HISTORY.md)
 保留版本与归档校验记录。
 
+## 从 GitHub 安装到自己的 Windows / Codex
+
+每位使用者都要在自己的电脑上安装，并提供自己从 Garmin Personal API 获得的密钥；
+仓库不包含任何人的密钥或健康记录。以下示例将代码放在 `C:\GarminAssistant`，
+可换成自己的路径，但请把 `API.txt` 放在代码目录的上一级。
+
+1. 安装 Python 3.12，并下载本仓库到 `C:\GarminAssistant`：
+
+   ```powershell
+   git clone https://github.com/1838337544m-droid/Garmin-Assistant.git C:\GarminAssistant
+   ```
+
+   也可在 GitHub 页面选择 **Code → Download ZIP**，解压后把解压目录作为
+   `C:\GarminAssistant`，确保其中有 `local-mcp\server.py`。
+
+2. 在 PowerShell 安装本目录的依赖：
+
+   ```powershell
+   py -3.12 -m venv C:\GarminAssistant\local-mcp\.venv
+   & C:\GarminAssistant\local-mcp\.venv\Scripts\python.exe -m pip install -r C:\GarminAssistant\local-mcp\requirements.lock.txt
+   ```
+
+3. 在 `C:\GarminAssistant\API.txt` 新建文本文件，只写入自己的 Garmin Personal API
+   密钥。不要把密钥发给别人；仓库根目录的 `.gitignore` 已排除 `API.txt`。
+
+4. 用 Codex CLI 注册本地服务：
+
+   ```powershell
+   codex mcp add garmin_local -- C:\GarminAssistant\local-mcp\.venv\Scripts\python.exe C:\GarminAssistant\local-mcp\server.py
+   codex mcp list
+   ```
+
+   若已经有同名的 `garmin_local` 注册，先确认它是你要替换的旧入口，再运行
+   `codex mcp remove garmin_local`，然后重新执行添加命令。此操作只移除 MCP 注册，不删代码或个人数据。
+
+5. 完全退出并重启 Codex。在对话中说 **“打开训练日报”**；进入页面后点击
+   **“同步近 90 天”**，再到“训练决策”生成分析。打开页面本身不会同步 Garmin，
+   也不会自动生成新报告。
+
+若通过 `git clone` 安装，更新时在 `C:\GarminAssistant` 运行 `git pull`，然后重启 Codex；
+若通过 ZIP 安装，请重新下载最新 ZIP 并更新 `local-mcp` 文件，保留自己的 `API.txt`。
+安装器发布页提供的是独立 API 版本，不是本目录的多页工作台。
+
 ## 怎么用
 
-本服务已注册到 Codex 的全局 MCP 配置，名称为 `garmin_local`。
-重新启动 Codex 后，在 MCP 设置中确认它已启用，然后可以直接问：
+注册并重启 Codex 后，可以直接问：
 
 - “用本地 Garmin 数据看看我今天的睡眠。”
 - “查询最近 7 天的步数和压力变化。”
@@ -29,9 +73,9 @@
 你不需要手动启动 Python。Codex 会启动本地服务进程。
 其他 AI 客户端需要单独添加相同的 stdio 命令，不会自动共享 Codex 配置。
 
-程序：`D:/garmin/local-mcp/.venv/Scripts/python.exe`
+程序：`<代码目录>/local-mcp/.venv/Scripts/python.exe`
 
-参数：`D:/garmin/local-mcp/server.py`
+参数：`<代码目录>/local-mcp/server.py`
 
 ## 同步行为
 
@@ -47,15 +91,15 @@
 
 ## 文件位置
 
-- 个人密钥：`D:/garmin/API.txt`（保留原文件，只包含密钥）
+- 个人密钥：`<代码目录>/API.txt`（只放自己的密钥；不要提交到 Git）
 - 缓存和访问令牌：`%LOCALAPPDATA%/GarminLocalMCP/`
 - MCP 配置：`%USERPROFILE%/.codex/config.toml`
 - 验证报告：本目录 `verification-report.json`（只有状态及大小，没有健康数值或密钥）
 
-密钥文件及缓存目录已设置当前 Windows 用户和 SYSTEM 的访问权限。
-密钥不会写入 MCP 配置或传给模型。服务仅访问 Garmin 官方 Personal API 主机。
+请将 `API.txt` 保存在只有自己可以读取的位置。密钥不会写入 MCP 配置或传给模型；
+缓存位于当前 Windows 用户的本地应用数据目录。服务仅访问 Garmin 官方 Personal API 主机。
 官方 SDK 自动更新访问令牌；个人密钥到期后需要在 Garmin 网站重新创建，
-将新密钥替换到 `API.txt`，然后让 AI 强制刷新。更新后建议重启 Codex。
+将新密钥替换到上级目录的 `API.txt`，然后让 AI 强制刷新。更新后建议重启 Codex。
 若换成另一个 Garmin 账户，先退出 Codex，再移走本地缓存目录，避免使用旧账户缓存。
 
 ## 提供的工具
@@ -97,7 +141,7 @@ Windows Store Python 可能将该目录映射到 WpSystem 下；程序会解析�
 增量同步会保留更早的历史；成功更新区间按 Garmin 当前记录校正，
 失败区间保留原数据并报告 partial。full=true 可校正更早日期的修改/删除。
 
-中文报告及 JSON 保存到 `D:/garmin/reports/readiness_日期.md` 和同名 JSON。
+中文报告及 JSON 保存到 `<代码目录>/reports/readiness_日期.md` 和同名 JSON。
 报告目录含健康数据，已经限制为当前 Windows 用户和 SYSTEM 可访问。
 迁移电脑时，历史数据库和个人报告都是可选项，API.txt 仍然需要妥善传输。
 
