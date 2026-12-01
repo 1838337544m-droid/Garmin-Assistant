@@ -3,6 +3,12 @@
 
 ## English version
 
+### 0.3.0 — Multi-page workspace in the installer
+
+- The Windows installer and `garmin-assistant dashboard` now launch the 90-day, six-page local workspace. The MCP dashboard tool and setup button use that same entry.
+- Personal profile supports multiple long-term sports, each with a separate goal and event. Training decisions use the selected sport's saved information.
+- The `garmin_local` workspace component carries its PolyForm Strict 1.0.0 license in the package; other components retain their own licenses.
+
 ### 0.2.4 — Evidence-linked goal guidance
 
 - Compare a saved goal with recent sport-specific ability and show the evidence, uncertainty, and goal gap. When the target appears beyond current evidence, flag the load concern and offer a conservative seven-day consolidation option before any optional goal change.
@@ -83,6 +89,12 @@
 ---
 
 ## 中文版本
+
+### 0.3.0 — 安装包内置多页工作台
+
+- Windows 安装包与 `garmin-assistant dashboard` 默认打开 90 天六页本机工作台；MCP 打开日报工具和设置窗口按钮使用同一入口。
+- 个人档案可保存多个长期主项，各自设置目标和赛事；训练决策读取所选运动对应资料。
+- 工作台组件的 PolyForm Strict 1.0.0 许可随包发布；其他组件沿用各自许可。
 
 ### 0.2.4 — 有依据的目标指导
 

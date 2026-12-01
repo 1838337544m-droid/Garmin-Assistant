@@ -1,1 +1,1 @@
-"""Local MCP training dashboard engine; see local-mcp/LICENSE."""
+"""Multi-page local training workspace; see garmin_local/LICENSE."""

@@ -1,30 +1,18 @@
-# Garmin Assistant (API edition) | Garmin 助手（API）版本
+# Garmin Assistant | 佳明助手
 
-### 打开训练日报（0.2.4）
+### 0.3.0 — 默认打开多页训练工作台
 
-训练指导按两个优先级展示：先评估原目标的成绩差距、负荷警示及7日条件性训练安排，再给出更合理的训练与目标修改候选。新增“完善成绩与比赛资料”入口，可保存近期比赛／测试成绩；不以日常慢跑配速推断竞技能力。指导附经典理论与2025–2026期刊链接、核对日期和适用局限。7日安排是工程保守巩固模板，不是保证按期达标的完整周期计划；目标候选不会自动覆盖原目标。
+GitHub Releases 的 Windows 安装包现在包含 [`local-mcp/`](local-mcp/) 的 90 天多页工作台。安装后从开始菜单打开 **Garmin Assistant Daily**，或在已连接的 MCP 对话中说“打开训练日报”；两种入口均启动同一多页页面。首次进入“个人档案”可选择多个长期主项，分别保存目标和赛事，然后在“训练决策”选本次运动。打开页面不会自动同步或生成分析。每位用户使用自己的 Garmin Personal API 密钥，数据保存在本机。
 
-新增按运动分别保存的专项数值设置，以及近期比赛计划。跑步显示时长、距离、个人心率／配速和理论目标配速；骑行、游泳、攀岩分别显示自己的执行指标。赛事日期、距离、爬升、目标时间与优先级会结合当前恢复结论和已有跑步记录展示备赛分析。没有依据的区间不会自动生成，比赛目标不会直接变成日常训练强度。
+新版工作台组件按 [PolyForm Strict 1.0.0](local-mcp/LICENSE) 授权，允许个人及其他非商业使用；其余 API 包组件按各自许可。安装包内含相应许可文本。
 
-首页优先展示上次分析与生成日期；打开页面只读本机报告，不会自动同步。
-点击“更新分析”可查看同步、研究核对、分析与保存进度。旧结果和数据缺项会明确提示，
-失败后保留上次结果，可修正网络或设置后重试。
+### 打开训练日报
 
-页面记住长期主项、目标、本次项目、计划距离和身体状态。设置不变可直接生成分析，
-需要时展开修改。身体状态注明上次记录时间，超过24小时后保留显示但按未知参与分析；
-“状态未变，更新记录时间”可一次确认，无需逐项重新填写。
+安装 Windows 包后，从开始菜单点击 **Garmin Assistant Daily**；设置窗口中的“打开训练日报”、MCP 工具 `garmin_open_training_dashboard` 和命令 `garmin-assistant dashboard` 都打开同一套多页训练工作台。首次使用时，在“个人档案”勾选长期运动、分别设置目标和赛事；随后到“训练决策”选择本次运动。页面打开只读取本机结果，同步与分析需由用户点击触发。
 
-Windows 安装后，在开始菜单点击 **打开训练日报**；设置窗口内也有同名按钮。
-浏览器会打开本机交互页面。选择长期主项、本次项目和目标，填写当前身体感受，
-点击“保存选择并生成分析”，结果直接显示在页面下方。先在设置中保存自己的 Garmin 密钥。
-命令行安装用户运行 `garmin-assistant dashboard`（macOS/Linux 也使用此命令）。
-分析期间需联网同步 Garmin 和检索文献。页面提供“关闭本次日报服务”按钮。
-日报支持跑步、骑车、游泳、攀岩；骑车、游泳、攀岩先提供保守建议。
-日报偏好独立保存，不会改写旧版 API 距离/时间目标。
+工作台包含今日、运动、身体素质、训练决策、个人档案、营养与能量六页。运行时使用已安装版本的本机 Garmin 设置；不同用户不会共用密钥或健康数据库。跑步等专项指标在缺少个人区间时会显示待设置，不把比赛目标配速当作日常训练强度。
 
-The interactive training dashboard runs locally with `garmin-assistant dashboard`.
-Select your primary and session sports, submit your current symptoms, and see results on the page.
-The dashboard engine under `garmin_local` retains its own included license.
+The Windows Start-menu entry, setup button, MCP dashboard tool and `garmin-assistant dashboard` command open the same installed multi-page workspace. Opening the page does not sync data or generate a report.
 
 ### New 90-day workspace / 新版 90 天工作台
 
@@ -33,13 +21,12 @@ The multi-page training workspace, source and tests are published in
 Each user needs their own Garmin Personal API key. This edition is licensed for
 personal and other noncommercial use under [PolyForm Strict 1.0.0](local-mcp/LICENSE);
 commercial use, modifications and redistribution are not permitted by that license.
-The Windows installer in Releases remains the separate API edition and does not
-install this multi-page workspace.
+The Windows installer in Releases includes the multi-page workspace from version 0.3.0.
 
 新版多页训练工作台、完整源码和测试已公开在 [`local-mcp/`](local-mcp/)。
 按[Windows/Codex 安装说明](local-mcp/README.md#从-github-安装到自己的-windows--codex)在本机安装；每位使用者需要自己的 Garmin Personal API 密钥。
 本目录按 [PolyForm Strict 1.0.0](local-mcp/LICENSE) 授权，可供个人及其他非商业用途安装运行；该许可不允许商业使用、修改或再发布。
-Releases 页面里的 Windows 安装器仍是独立 API 版本，不含这套多页工作台。
+Releases 页面中的 0.3.0 及后续 Windows 安装包包含这套多页工作台。
 
 [English version](#english-version) | [中文版本](#中文版本)
 
@@ -156,7 +143,7 @@ Tool results go to your connected AI provider; choose a client that fits your pr
 ### Updates, extensions and self-check
 
 Releases are published periodically. Users choose when to update; the project does not silently download and execute new code.
-See [maintenance and rollback](docs/MAINTENANCE.md). MIT allows modification and forks;
+See [maintenance and rollback](docs/MAINTENANCE.md). MIT covers the API core; the bundled workspace has separate PolyForm Strict terms. For the MIT-covered code, modification and forks are allowed;
 the immutable core is an official-release/extension compatibility contract, not a prohibition on editing open-source code.
 
 ```sh
@@ -293,7 +280,7 @@ macOS/Linux 对应命令与说明见[用户手册](docs/USER_GUIDE.md)。
 维护者不定期发布版本；用户主动更新，不静默下载执行新代码。
 固定编号、独立配置和数据目录用于保留用户偏好。
 升级、回滚与发版步骤见[维护手册](docs/MAINTENANCE.md)。
-MIT 开源许可允许修改和 fork；“核心不变”是官方发行版及扩展接口的
+API 核心的 MIT 许可允许修改和 fork；随包工作台另按 PolyForm Strict 授权。“核心不变”是官方发行版及扩展接口的
 兼容约定，不是禁止别人修改源码。详见 [贡献说明](CONTRIBUTING.md)。
 
 ## 自检

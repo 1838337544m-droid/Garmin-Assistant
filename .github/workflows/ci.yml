@@ -33,4 +33,7 @@ jobs:
           $script = Join-Path $unpacked "Garmin-Assistant-$version/Install.ps1"
           & $script -SkipSetup -InstallRoot (Join-Path $env:RUNNER_TEMP 'Garmin install 中文') -PythonExecutable (Get-Command python).Source
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $installedPython = Join-Path $env:RUNNER_TEMP "Garmin install 中文/$version/venv/Scripts/python.exe"
+          & $installedPython scripts/smoke_installed_workspace.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: python -m pip check

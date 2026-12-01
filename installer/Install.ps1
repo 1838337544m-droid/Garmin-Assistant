@@ -24,6 +24,22 @@ function Find-Python {
     return $null
 }
 
+function Save-StartShortcut([object]$Shell, [string]$ProgramsDir, [string]$Name,
+    [string]$Target, [string]$Arguments, [string]$WorkingDirectory, [string]$Description = '') {
+    $temporary = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString() + '.lnk')
+    try {
+        $shortcut = $Shell.CreateShortcut($temporary)
+        $shortcut.TargetPath = $Target
+        $shortcut.Arguments = $Arguments
+        $shortcut.WorkingDirectory = $WorkingDirectory
+        if ($Description) { $shortcut.Description = $Description }
+        $shortcut.Save()
+        Copy-Item -LiteralPath $temporary -Destination (Join-Path $ProgramsDir $Name) -Force
+    } finally {
+        Remove-Item -LiteralPath $temporary -ErrorAction SilentlyContinue
+    }
+}
+
 try {
     Write-Host 'Garmin Assistant installer / Garmin Assistant API local setup'
     Write-Host 'Internet is required. Your API key will be entered in a separate local window.'
@@ -68,27 +84,16 @@ try {
     $dashboardShell = New-Object -ComObject WScript.Shell
     $programsDir = [Environment]::GetFolderPath('Programs')
     New-Item -ItemType Directory -Path $programsDir -Force | Out-Null
-    $dashboardShortcut = $dashboardShell.CreateShortcut((Join-Path $programsDir 'Garmin Assistant Daily.lnk'))
-    $dashboardShortcut.Description = 'Open training dashboard / Daily training report'
-    $dashboardShortcut.TargetPath = Join-Path $venvDir 'Scripts\pythonw.exe'
-    $dashboardShortcut.Arguments = '-m garmin_assistant dashboard'
-    $dashboardShortcut.WorkingDirectory = $versionDir
-    $dashboardShortcut.Save()
+    Save-StartShortcut $dashboardShell $programsDir 'Garmin Assistant Daily.lnk' `
+        (Join-Path $venvDir 'Scripts\pythonw.exe') '-m garmin_assistant dashboard' $versionDir `
+        'Open the multi-page 90-day training workspace'
     if (-not $SkipSetup) {
         $pythonw = Join-Path $venvDir 'Scripts\pythonw.exe'
         $shellObject = New-Object -ComObject WScript.Shell
-        $shortcutPath = Join-Path ([Environment]::GetFolderPath('Programs')) 'Garmin Assistant Setup.lnk'
-        $shortcut = $shellObject.CreateShortcut($shortcutPath)
-        $shortcut.TargetPath = $pythonw
-        $shortcut.Arguments = '-m garmin_assistant setup'
-        $shortcut.WorkingDirectory = $versionDir
-        $shortcut.Save()
-        $chatShortcutPath = Join-Path ([Environment]::GetFolderPath('Programs')) 'Garmin Assistant DeepSeek.lnk'
-        $chatShortcut = $shellObject.CreateShortcut($chatShortcutPath)
-        $chatShortcut.TargetPath = $venvPython
-        $chatShortcut.Arguments = '-m garmin_assistant deepseek'
-        $chatShortcut.WorkingDirectory = $versionDir
-        $chatShortcut.Save()
+        Save-StartShortcut $shellObject $programsDir 'Garmin Assistant Setup.lnk' `
+            $pythonw '-m garmin_assistant setup' $versionDir
+        Save-StartShortcut $shellObject $programsDir 'Garmin Assistant DeepSeek.lnk' `
+            $venvPython '-m garmin_assistant deepseek' $versionDir
         # This is an interactive setup window explicitly opened by the user.
         & $venvPython -m garmin_assistant setup
         if ($LASTEXITCODE -ne 0) { throw 'Setup window could not start. Check Tcl/Tk and the installation guide.' }

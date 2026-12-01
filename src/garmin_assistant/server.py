@@ -71,10 +71,10 @@ def garmin_open_training_dashboard() -> dict:
         python=python.with_name('pythonw.exe')
     subprocess.Popen([str(python),'-m','garmin_assistant','dashboard'])
     return {'launched':True,'data_synced':False,'analysis_generated':False,
-            'message':'已请求在浏览器打开交互训练日报。请切到浏览器查看，而不是记事本。',
-            'next_steps':['先查看上次结果和日期；没有记录时按首次使用指引设置',
-                          '点击“更新分析”，查看同步进度和数据缺项',
-                          '已保存的目标、运动和身体感受有变化时再展开修改'],
+            'message':'已请求在浏览器打开 90 天多页训练工作台。请切到浏览器查看。',
+            'next_steps':['在“个人档案”选择长期主项，分别保存目标和赛事',
+                          '在“训练决策”选择本次运动，再手动同步并生成分析',
+                          '已保存资料有变化时再修改；打开页面本身不会同步 Garmin'],
             'if_not_visible':'开始菜单搜索 Garmin Assistant Daily，或在设置窗口点“打开训练日报”。'}
 
 

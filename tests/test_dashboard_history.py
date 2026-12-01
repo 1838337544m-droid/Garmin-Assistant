@@ -49,7 +49,12 @@ def test_failed_update_keeps_last_result(tmp_path):
     class Offline:
         def assess_session(self,*args,**kwargs): raise OSError('offline')
     with serve(Offline(),tmp_path) as (root,headers):
-        data=json.dumps({'primary_sport':'running','session_sport':'cycling','goal':'测试目标'}).encode()
+        from garmin_local.athlete_profile import save_profile
+        from garmin_local.workspace import save_workspace_preferences
+        save_profile(tmp_path,'running','跑步目标')
+        save_workspace_preferences(tmp_path,{'sport_goals':{'cycling':{'enabled':True,'text':'骑行目标'}}})
+        data=json.dumps({'primary_sport':'running','session_sport':'cycling','subjective':{},
+                         'swimming_safety':{}}).encode()
         with pytest.raises(HTTPError) as failed:
             urlopen(Request(root+'/analyze',data=data,headers=headers))
         assert failed.value.code==500

@@ -14,7 +14,7 @@ from uuid import uuid4
 from .report_ui import render_dashboard
 from .distance_context import distance_context
 from .dashboard_defaults import load_defaults
-from .session_targets import race_context
+from .session_targets import race_context, validate_race
 from .goal_guidance import build_goal_guidance
 
 
@@ -28,11 +28,17 @@ class TrainingWorkflow:
         return SyncManager(self.service,self.store).run(days=days,full=full)
 
     def assess_session(self, session_sport=None, session_intent=None, subjective=None,
-                       swimming_safety=None, **kwargs):
+                       swimming_safety=None, goal_override=None, race_plan_override=None, **kwargs):
         profile=load_profile(self.folder)
         if not profile:
             raise ValueError('Set a primary sport profile before requesting a multisport prescription.')
+        if goal_override is not None:
+            if not isinstance(goal_override,str) or not 0<len(goal_override.strip())<=500:
+                raise ValueError('goal_override must be a nonblank string of at most 500 characters')
+            profile={**profile,'goal':goal_override.strip()}
         defaults=load_defaults(self.folder)
+        if race_plan_override is not None:
+            defaults={**defaults,'race_plan':validate_race(race_plan_override)}
         profile={**profile,'sport_targets':defaults.get('sport_targets',{})}
         sport=session_sport or profile['primary_sport']
         if sport not in SESSION_SPORTS or session_intent not in {None,'recovery','base','quality','skills'}:
@@ -45,7 +51,8 @@ class TrainingWorkflow:
         result.update(schema_version=1,session_intent=session_intent,
                       profile_effective_at=profile['profile_effective_at'],goal=profile['goal'])
         result['race_context']=race_context(defaults.get('race_plan'),sport,result['target_date'],result.get('metrics'))
-        result['goal_guidance']=build_goal_guidance(profile,sport,defaults,result,history.get('activities',[]))
+        result['goal_guidance']=build_goal_guidance(profile,sport,defaults,result,
+            history.get('activities',[]),explicit_goal=goal_override is not None)
         for key in ('model_application','classic_models','training_logic','suggested_easy_minutes'):
             result.pop(key,None)
         result['recommendation']=result['prescription']['session_action']
