@@ -210,14 +210,14 @@ def make_server(workflow, folder):
                     raise ValueError()
                 if not isinstance(swim,dict) or set(swim)-{'shoulder_pain','swimming_alone'} or any(type(v) is not bool for v in swim.values()):
                     raise ValueError()
-                validate_targets(body.get('sport_targets',preferences.get('sport_targets',{})))
+                targets=validate_targets(body.get('sport_targets',preferences.get('sport_targets',{})))
                 current_defaults=load_defaults(folder)
                 race_plan=preferences.get('race_plan',{'enabled':False})
                 validate_race(race_plan)
                 benchmark=preferences.get('running_benchmark')
                 validate_benchmark(benchmark)
                 saved_body={**body,'primary_sport':profile['primary_sport'],'goal':profile['goal'],
-                    'sport_targets':preferences.get('sport_targets',current_defaults.get('sport_targets',{})),
+                    'sport_targets':targets,
                     'race_plan':race_plan,
                     'running_benchmark':benchmark}
                 saved,subjective,swim=save_defaults(folder,saved_body)
