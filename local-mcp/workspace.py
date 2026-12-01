@@ -26,7 +26,19 @@ class WorkspacePreferencesError(ValueError):
 def _empty_preferences():
     return {'schema_version': 1, 'body': {}, 'sport_goals': {}, 'sport_order': [],
             'sport_order_user_defined': False, 'race_plan': {'enabled': False},
-            'sport_targets': {}, 'running_benchmark': None}
+            'race_plans': {}, 'sport_targets': {}, 'running_benchmark': None}
+
+
+def _validate_race_plans(value):
+    if not isinstance(value, dict) or set(value) - set(SPORT_ORDER):
+        raise WorkspacePreferencesError('Invalid sport race plans')
+    result = {}
+    for sport, plan in value.items():
+        validated = validate_race(plan)
+        if validated and validated.get('enabled') and validated['sport'] != sport:
+            raise WorkspacePreferencesError(f'{sport} race plan has another sport')
+        result[sport] = validated or {'enabled': False}
+    return result
 
 
 def _path(folder):
@@ -116,18 +128,19 @@ def load_workspace_preferences(folder):
             raise ValueError('unsupported preference schema')
         if set(value) - {'schema_version', 'body', 'sport_goals', 'sport_order',
                          'sport_order_user_defined', 'race_plan', 'sport_targets',
-                         'running_benchmark'}:
+                         'running_benchmark', 'race_plans'}:
             raise ValueError('unknown preference fields')
         body = _validate_body(value.get('body', {}))
         goals = _validate_goals(value.get('sport_goals', {}))
         order, user_defined = _validate_order(value.get('sport_order', []),
                                                value.get('sport_order_user_defined', False))
         race = validate_race(value.get('race_plan', {'enabled': False}))
+        race_plans = _validate_race_plans(value.get('race_plans', {}))
         targets = validate_targets(value.get('sport_targets', {}))
         benchmark = validate_benchmark(value.get('running_benchmark'))
         return {'schema_version': 1, 'body': body, 'sport_goals': goals,
                 'sport_order': order, 'sport_order_user_defined': user_defined,
-                'race_plan': race or {'enabled': False}, 'sport_targets': targets,
+                'race_plan': race or {'enabled': False}, 'race_plans': race_plans, 'sport_targets': targets,
                 'running_benchmark': benchmark}
     except (ValueError, TypeError, OSError):
         raise WorkspacePreferencesError(
@@ -137,7 +150,7 @@ def load_workspace_preferences(folder):
 def save_workspace_preferences(folder, payload):
     if not isinstance(payload, dict) or set(payload) - {
             'schema_version', 'body', 'sport_goals', 'sport_order',
-            'sport_order_user_defined', 'race_plan', 'sport_targets', 'running_benchmark'}:
+            'sport_order_user_defined', 'race_plan', 'race_plans', 'sport_targets', 'running_benchmark'}:
         raise WorkspacePreferencesError('Invalid workspace preference fields')
     if 'schema_version' in payload and payload['schema_version'] != 1:
         raise WorkspacePreferencesError('Unsupported preference schema')
@@ -148,11 +161,12 @@ def save_workspace_preferences(folder, payload):
         payload.get('sport_order', previous['sport_order']),
         payload.get('sport_order_user_defined', previous['sport_order_user_defined']))
     race = validate_race(payload.get('race_plan', previous['race_plan'])) or {'enabled': False}
+    race_plans = _validate_race_plans(payload.get('race_plans', previous['race_plans']))
     targets = validate_targets(payload.get('sport_targets', previous['sport_targets']))
     benchmark = validate_benchmark(payload.get('running_benchmark', previous['running_benchmark']))
     result = {'schema_version': 1, 'body': body, 'sport_goals': goals,
               'sport_order': order, 'sport_order_user_defined': user_defined,
-              'race_plan': race, 'sport_targets': targets,
+              'race_plan': race, 'race_plans': race_plans, 'sport_targets': targets,
               'running_benchmark': benchmark}
     atomic_json(_path(folder), result)
     return result
@@ -378,6 +392,7 @@ def build_workspace_data(history, preferences, defaults, as_of):
             'latest_vo2_max': next((row['vo2_max'] for row in rows if row['vo2_max'] is not None), None),
             'weekly': weekly[sport], 'activities': rows[:50],
             'goal': preferences.get('sport_goals', {}).get(sport, {'enabled': False, 'text': ''}),
+            'race_plan': preferences.get('race_plans', {}).get(sport, {'enabled': False}),
             'training_targets': preferences.get('sport_targets', {}).get(sport, {})}
         sports[sport]['goal_comparison'] = _goal_comparison(sport, sports[sport]['goal'], rows)
     order = _ordered_sports(preferences, counts)
@@ -393,6 +408,7 @@ def build_workspace_data(history, preferences, defaults, as_of):
         'body': _body_summary(preferences.get('body', {})),
         'primary_profile': defaults.get('profile') if isinstance(defaults, dict) else None,
         'race_plan': preferences.get('race_plan', {'enabled': False}),
+        'race_plans': preferences.get('race_plans', {}),
         'running_benchmark': preferences.get('running_benchmark'),
         'wellness': _wellness_series(history if isinstance(history, dict) else {}, start, end),
         'energy': {'active_calories': [row['active_calories'] for row in activities

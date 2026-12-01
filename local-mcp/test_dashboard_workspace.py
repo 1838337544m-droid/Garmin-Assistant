@@ -193,6 +193,30 @@ class DashboardWorkspaceRouteTests(unittest.TestCase):
         self.assertEqual(kwargs['race_plan_override'], race)
         self.assertEqual(self.get_json('/profile')['profile']['goal'], '跑步长期目标')
 
+    def test_multiple_long_term_sports_use_their_own_goals_and_races(self):
+        self.post_json('/workspace', {'primary_profile': {
+            'primary_sport': 'running', 'goal': '跑步长期目标'},
+            'preferences': {'sport_goals': {
+                'running': {'enabled': True, 'text': '10 公里 55 分钟'},
+                'climbing': {'enabled': True, 'text': '完成 V4 抱石', 'grade': 'V4'}},
+                'race_plans': {
+                    'running': {'enabled': True, 'sport': 'running', 'date': '2027-02-01', 'name': '10K'},
+                    'climbing': {'enabled': True, 'sport': 'climbing', 'date': '2027-03-01', 'name': '抱石赛'}}}})
+        data = self.get_json('/workspace')
+        self.assertEqual(data['sports']['climbing']['goal']['grade'], 'V4')
+        self.assertEqual(data['sports']['running']['race_plan']['name'], '10K')
+        self.assertEqual(data['sports']['climbing']['race_plan']['name'], '抱石赛')
+        with patch('dashboard.render_dashboard', return_value='<main>结果</main>'):
+            self.post_json('/analyze', {'session_sport': 'climbing', 'subjective': {}, 'swimming_safety': {}})
+        sport, kwargs = self.workflow.assess_calls[-1]
+        self.assertEqual(sport, 'climbing')
+        self.assertEqual(kwargs['goal_override'], '完成 V4 抱石')
+        self.assertEqual(kwargs['race_plan_override']['name'], '抱石赛')
+        with self.assertRaises(HTTPError) as invalid:
+            self.post_json('/workspace', {'preferences': {'race_plans': {
+                'climbing': {'enabled': True, 'sport': 'running', 'date': '2027-03-01'}}}})
+        self.assertEqual(invalid.exception.code, 400)
+
 
 class TrainingGoalOverrideTests(unittest.TestCase):
     def test_session_goal_override_does_not_replace_saved_primary_profile(self):

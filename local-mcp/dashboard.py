@@ -212,7 +212,10 @@ def make_server(workflow, folder):
                     raise ValueError()
                 targets=validate_targets(body.get('sport_targets',preferences.get('sport_targets',{})))
                 current_defaults=load_defaults(folder)
-                race_plan=preferences.get('race_plan',{'enabled':False})
+                legacy_race=preferences.get('race_plan',{'enabled':False})
+                race_plan=preferences.get('race_plans',{}).get(body['session_sport'])
+                if race_plan is None:
+                    race_plan=legacy_race if legacy_race.get('sport')==body['session_sport'] else {'enabled':False}
                 validate_race(race_plan)
                 benchmark=preferences.get('running_benchmark')
                 validate_benchmark(benchmark)
