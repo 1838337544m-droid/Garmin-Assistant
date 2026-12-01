@@ -3,6 +3,10 @@
 
 ## English version
 
+### 0.3.1 — Installer verification fix
+
+- Headless Windows CI can skip Start-menu shortcut creation while still installing and testing the multi-page workspace. Normal interactive installs keep the shortcut.
+
 ### 0.3.0 — Multi-page workspace in the installer
 
 - The Windows installer and `garmin-assistant dashboard` now launch the 90-day, six-page local workspace. The MCP dashboard tool and setup button use that same entry.
@@ -89,6 +93,10 @@
 ---
 
 ## 中文版本
+
+### 0.3.1 — 修复安装验收
+
+- 无界面 Windows CI 可跳过开始菜单快捷方式创建，继续完成多页工作台安装与验证；普通交互安装仍创建快捷方式。
 
 ### 0.3.0 — 安装包内置多页工作台
 

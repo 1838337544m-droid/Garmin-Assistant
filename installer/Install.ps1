@@ -1,7 +1,8 @@
 param(
     [string]$InstallRoot = (Join-Path $env:LOCALAPPDATA 'GarminAssistantAPI-App'),
     [string]$PythonExecutable = '',
-    [switch]$SkipSetup
+    [switch]$SkipSetup,
+    [switch]$SkipShortcuts
 )
 $ErrorActionPreference = 'Stop'
 
@@ -81,19 +82,23 @@ try {
     & $venvPython -c "import tkinter; from garmin_assistant import __version__; assert __version__ == '$version'"
     if ($LASTEXITCODE -ne 0) { throw 'Installed runtime check failed.' }
     Write-Host "Installed: $venvPython"
-    $dashboardShell = New-Object -ComObject WScript.Shell
-    $programsDir = [Environment]::GetFolderPath('Programs')
-    New-Item -ItemType Directory -Path $programsDir -Force | Out-Null
-    Save-StartShortcut $dashboardShell $programsDir 'Garmin Assistant Daily.lnk' `
-        (Join-Path $venvDir 'Scripts\pythonw.exe') '-m garmin_assistant dashboard' $versionDir `
-        'Open the multi-page 90-day training workspace'
+    if (-not $SkipShortcuts) {
+        $dashboardShell = New-Object -ComObject WScript.Shell
+        $programsDir = [Environment]::GetFolderPath('Programs')
+        New-Item -ItemType Directory -Path $programsDir -Force | Out-Null
+        Save-StartShortcut $dashboardShell $programsDir 'Garmin Assistant Daily.lnk' `
+            (Join-Path $venvDir 'Scripts\pythonw.exe') '-m garmin_assistant dashboard' $versionDir `
+            'Open the multi-page 90-day training workspace'
+    }
     if (-not $SkipSetup) {
         $pythonw = Join-Path $venvDir 'Scripts\pythonw.exe'
-        $shellObject = New-Object -ComObject WScript.Shell
-        Save-StartShortcut $shellObject $programsDir 'Garmin Assistant Setup.lnk' `
-            $pythonw '-m garmin_assistant setup' $versionDir
-        Save-StartShortcut $shellObject $programsDir 'Garmin Assistant DeepSeek.lnk' `
-            $venvPython '-m garmin_assistant deepseek' $versionDir
+        if (-not $SkipShortcuts) {
+            $shellObject = New-Object -ComObject WScript.Shell
+            Save-StartShortcut $shellObject $programsDir 'Garmin Assistant Setup.lnk' `
+                $pythonw '-m garmin_assistant setup' $versionDir
+            Save-StartShortcut $shellObject $programsDir 'Garmin Assistant DeepSeek.lnk' `
+                $venvPython '-m garmin_assistant deepseek' $versionDir
+        }
         # This is an interactive setup window explicitly opened by the user.
         & $venvPython -m garmin_assistant setup
         if ($LASTEXITCODE -ne 0) { throw 'Setup window could not start. Check Tcl/Tk and the installation guide.' }
