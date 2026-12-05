@@ -24,6 +24,7 @@ def smoke():
                     html = urlopen(url, timeout=10).read().decode('utf-8')
                     for page in ('today', 'sports', 'capacity', 'decision', 'profile', 'energy'):
                         assert f'id="page-{page}"' in html, page
+                    assert '两次长跑对比' in html
                     assert '<iframe' not in html
                     parsed = urlsplit(url)
                     token = parse_qs(parsed.query)['key'][0]
@@ -32,6 +33,7 @@ def smoke():
                     workspace = json.load(urlopen(Request(base + '/workspace', headers=headers), timeout=10))
                     assert 'sport_goals' in workspace['preferences']
                     assert 'race_plans' in workspace['preferences']
+                    assert 'run_session_effort' in workspace['preferences']
                     urlopen(Request(base + '/close', data=b'{}', headers=headers), timeout=10).read()
                 except Exception as exc:
                     errors.append(exc)

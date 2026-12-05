@@ -20,6 +20,7 @@ from .sync import local_today
 from .workspace import (WorkspacePreferencesError, build_workspace_data,
                        ensure_sport_order, load_workspace_preferences,
                        save_workspace_preferences)
+from .run_comparison import build_run_comparison
 
 
 from .dashboard_page import PAGE
@@ -116,6 +117,28 @@ def make_server(workflow, folder):
                 threading.Thread(target=self.server.shutdown,daemon=True).start()
                 return
             route=urlsplit(self.path).path
+            if route=='/run-comparison':
+                try:
+                    size=int(self.headers.get('Content-Length','0'))
+                    if not 0<size<=256:raise ValueError()
+                    body=json.loads(self.rfile.read(size))
+                    if (not isinstance(body,dict) or set(body)!={'first_id','second_id'} or
+                            any(type(body[key]) is not int or body[key]<=0 for key in body)):
+                        raise ValueError()
+                    end=date.fromisoformat(local_today())
+                    start=end-timedelta(days=89)
+                    history=workflow.store.load(start.isoformat(),end.isoformat())
+                    preferences=load_workspace_preferences(folder)
+                    data=build_workspace_data(history,preferences,{},end.isoformat())
+                    activities={row['activity_id']:row for row in data['sports']['running']['activities']
+                                if type(row['activity_id']) is int}
+                    first=activities[body['first_id']]
+                    second=activities[body['second_id']]
+                    sync=(workflow.store.latest() or {}).get('status','unknown')
+                    self.respond(200,build_run_comparison(first,second,sync))
+                except (ValueError,TypeError,KeyError,WorkspacePreferencesError):
+                    self.respond(400,{'error':'请选择最近 90 天内两条不同的已识别跑步记录。'})
+                return
             if route=='/workspace':
                 try:
                     size=int(self.headers.get('Content-Length','0'))

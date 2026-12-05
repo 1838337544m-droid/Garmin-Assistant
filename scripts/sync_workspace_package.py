@@ -12,7 +12,7 @@ TARGET = ROOT / 'src' / 'garmin_local'
 MODULES = (
     'athlete_profile', 'dashboard', 'dashboard_defaults', 'dashboard_history',
     'dashboard_page', 'distance_context', 'goal_guidance', 'history', 'menu',
-    'prescription', 'readiness', 'report_ui', 'research', 'session_targets',
+    'prescription', 'readiness', 'report_ui', 'research', 'run_comparison', 'session_targets',
     'sync', 'training', 'workspace',
 )
 

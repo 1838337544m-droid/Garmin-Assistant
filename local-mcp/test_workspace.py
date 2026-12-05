@@ -60,6 +60,40 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(result['sports']['running']['training_targets']['minutes'], 40)
         self.assertEqual(result['running_benchmark']['distance_km'], 10)
 
+    def test_whole_session_effort_is_saved_per_activity_and_not_inferred_from_daily_fatigue(self):
+        prefs = save_workspace_preferences(self.folder, {
+            'run_session_effort': {'101': 7, '102': 4},
+        })
+        self.assertEqual(load_workspace_preferences(self.folder)['run_session_effort'],
+                         {'101': 7, '102': 4})
+        history = {'activities': [
+            {'activityId': 101, 'startTimeLocal': '2026-11-29 06:00:00',
+             'activityType': {'typeKey': 'running'}, 'distance': 16000, 'duration': 5760},
+            {'activityId': 102, 'startTimeLocal': '2026-11-22 06:00:00',
+             'activityType': {'typeKey': 'running'}, 'distance': 16000, 'duration': 5760},
+        ]}
+        data = build_workspace_data(history, prefs, {'subjective': {'fatigue_0_10': 9}},
+                                    '2026-11-30')
+        self.assertEqual([a['user_session_effort'] for a in data['sports']['running']['activities']],
+                         [7, 4])
+
+    def test_whole_session_effort_rejects_invalid_activity_ids_and_values(self):
+        for value in ({'bad-id': 5}, {'101': 11}, {'101': -1}, {'101': '7'},
+                      {str(i): 5 for i in range(1, 258)}):
+            with self.subTest(value=value), self.assertRaises(WorkspacePreferencesError):
+                save_workspace_preferences(self.folder, {'run_session_effort': value})
+
+    def test_run_comparison_can_select_an_older_run_after_fifty_newer_records(self):
+        history = {'activities': [
+            {'activityId': i, 'startTimeLocal': '2026-11-29 06:00:00',
+             'activityType': {'typeKey': 'running'}, 'distance': 5000, 'duration': 1800}
+            for i in range(1, 52)
+        ]}
+        result = build_workspace_data(history, load_workspace_preferences(self.folder),
+                                      {}, '2026-11-30')
+        self.assertEqual(len(result['sports']['running']['activities']), 51)
+        self.assertEqual(result['sports']['running']['activities'][-1]['activity_id'], 1)
+
     def test_count_sort_is_created_once_only_after_activity_data_exists(self):
         prefs = load_workspace_preferences(self.folder)
         initial = ensure_sport_order(self.folder, prefs, {})

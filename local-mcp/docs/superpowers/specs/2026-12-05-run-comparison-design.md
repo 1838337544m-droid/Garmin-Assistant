@@ -1,0 +1,7 @@
+# Two-run comparison design
+
+The user approved the December 5 brief's items 1 and 3. In the existing six-page local workspace, the running sport detail will let an athlete select two recorded runs and optionally save a 0–10 whole-session effort rating for each. The screen will display Garmin distance and pace separately from the athlete's rating, state missing ratings and incomplete sync explicitly, and offer one timed next action. It will not change training decisions, doses, recovery scores, or injury predictions.
+
+Approaches considered: a prose-only explanation is small but does not solve the long-page UI problem; an extra full page adds navigation; an expandable comparison panel in the existing running detail uses current 90-day activity data and saved local preferences. Use the expandable panel. Ratings are keyed by Garmin activity ID and never inferred from daily fatigue. Runs without an ID remain comparable but cannot store a rating. The two selected runs are shown side by side on wide screens and stacked on narrow screens. Each entry shows date, distance, pace, and source labels. A neutral explanation notes whether both whole-session ratings are available and refuses causal or medical conclusions.
+
+The existing preference file is local-only and validates all writes. Extend it with a bounded rating map. No external platform, new model, remote asset, or automatic sync is introduced. A source note cites Foster et al. (2001), whose method supports contextualizing a whole-session rating but does not validate personal injury thresholds.

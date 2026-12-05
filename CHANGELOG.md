@@ -3,6 +3,11 @@
 
 ## English version
 
+### 0.3.2 — Two-run effort comparison
+
+- In the running sport detail, select two recorded runs and optionally save a 0–10 whole-session effort rating for each. A side-by-side view separates Garmin distance and pace from athlete-entered effort, discloses missing data and incomplete sync, and offers one next recording action.
+- Ratings stay in local workspace preferences and older entries outside the 90-day activity window are dropped on the next comparison save. This explanation does not change training decisions or doses.
+
 ### 0.3.1 — Installer verification fix
 
 - Headless Windows CI can skip Start-menu shortcut creation while still installing and testing the multi-page workspace. Normal interactive installs keep the shortcut.
@@ -93,6 +98,11 @@
 ---
 
 ## 中文版本
+
+### 0.3.2 — 两次跑步用力感受对比
+
+- 在“运动 → 跑步专项记录”选择两次跑步，可分别保存 0–10 的整堂课用力自评。双栏界面区分 Garmin 距离、配速与用户填写的自评，标明缺项和同步局限，并提示下次课后记录。
+- 自评只保存在本机；下次保存对比时清理 90 天窗口外的旧项。解释不会改动训练判定或剂量。
 
 ### 0.3.1 — 修复安装验收
 

@@ -1,6 +1,6 @@
 # Garmin Assistant | 佳明助手
 
-### 0.3.0 — 默认打开多页训练工作台
+### 0.3.2 — 多页训练工作台与两次跑步对比
 
 GitHub Releases 的 Windows 安装包现在包含 [`local-mcp/`](local-mcp/) 的 90 天多页工作台。安装后从开始菜单打开 **Garmin Assistant Daily**，或在已连接的 MCP 对话中说“打开训练日报”；两种入口均启动同一多页页面。首次进入“个人档案”可选择多个长期主项，分别保存目标和赛事，然后在“训练决策”选本次运动。打开页面不会自动同步或生成分析。每位用户使用自己的 Garmin Personal API 密钥，数据保存在本机。
 
@@ -12,7 +12,11 @@ GitHub Releases 的 Windows 安装包现在包含 [`local-mcp/`](local-mcp/) 的
 
 工作台包含今日、运动、身体素质、训练决策、个人档案、营养与能量六页。运行时使用已安装版本的本机 Garmin 设置；不同用户不会共用密钥或健康数据库。跑步等专项指标在缺少个人区间时会显示待设置，不把比赛目标配速当作日常训练强度。
 
+从 v0.3.2 起，在“运动 → 跑步专项记录”可选择两次跑步并填写可选的课后整堂课用力评分。双栏对比区分 Garmin 数值与用户填写内容；它只解释记录，不自动修改训练建议。
+
 The Windows Start-menu entry, setup button, MCP dashboard tool and `garmin-assistant dashboard` command open the same installed multi-page workspace. Opening the page does not sync data or generate a report.
+
+From v0.3.2, Sports → Running lets you compare two recorded runs and optionally save each whole-session effort rating. Device values and self-reports are labeled separately; the comparison does not change training advice.
 
 ### New 90-day workspace / 新版 90 天工作台
 

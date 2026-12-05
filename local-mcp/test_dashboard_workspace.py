@@ -99,6 +99,34 @@ class DashboardWorkspaceRouteTests(unittest.TestCase):
         self.assertNotIn('<iframe', html)
         self.assertNotIn('src="http', html)
 
+    def test_run_comparison_uses_saved_session_effort_and_displays_source_boundaries(self):
+        day = (date.fromisoformat(local_today()) - timedelta(days=1)).isoformat()
+        self.workflow.store.activities = [
+            {'activityId': 101, 'startTimeLocal': day + ' 06:00:00',
+             'activityType': {'typeKey': 'running'}, 'distance': 16000, 'duration': 5760},
+            {'activityId': 102, 'startTimeLocal': day + ' 07:00:00',
+             'activityType': {'typeKey': 'running'}, 'distance': 16000, 'duration': 5760},
+        ]
+        self.post_json('/workspace', {'preferences': {'run_session_effort': {'101': 7}}})
+        result = self.post_json('/run-comparison', {'first_id': 101, 'second_id': 102})
+        self.assertEqual(result['status'], 'rating_missing')
+        self.assertEqual(result['cards'][0]['effort'], '7/10')
+        self.assertEqual(result['cards'][1]['effort'], '未记录')
+        self.assertIn('疲劳评分不能替代', result['explanation'])
+        self.assertIn('无法确定原因', result['boundary'])
+        html = urlopen(self.url).read().decode('utf-8')
+        self.assertIn('两次长跑对比', html)
+        self.assertIn('data-run-comparison', html)
+
+    def test_run_comparison_rejects_same_or_unknown_activity(self):
+        for body in ({'first_id': 1, 'second_id': 1},
+                     {'first_id': 1, 'second_id': 99999}):
+            request = Request(self.root + '/run-comparison',
+                              data=json.dumps(body).encode(), headers=self.headers)
+            with self.assertRaises(HTTPError) as error:
+                urlopen(request)
+            self.assertEqual(error.exception.code, 400)
+
     def test_workspace_rejects_wrong_host_origin_and_malformed_payload(self):
         with self.assertRaises(HTTPError) as wrong_host:
             urlopen(Request(self.root + '/workspace', headers={

@@ -8,6 +8,8 @@ from urllib.request import Request, urlopen
 import pytest
 from dashboard import make_server
 from dashboard_history import coverage,load_latest,save_latest
+from athlete_profile import save_profile
+from workspace import save_workspace_preferences
 
 
 def report():
@@ -46,6 +48,9 @@ def test_reopen_restores_report_without_syncing(tmp_path):
 
 def test_failed_update_keeps_last_result(tmp_path):
     save_latest(tmp_path,report())
+    save_profile(tmp_path,'running','测试跑步目标')
+    save_workspace_preferences(tmp_path,{'sport_goals': {
+        'cycling': {'enabled': True, 'text': '测试目标'}}})
     class Offline:
         def assess_session(self,*args,**kwargs): raise OSError('offline')
     with serve(Offline(),tmp_path) as (root,headers):
