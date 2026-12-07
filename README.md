@@ -1,6 +1,12 @@
 # Garmin Assistant | 佳明助手
 
-### 0.3.2 — 多页训练工作台与两次跑步对比
+### 0.3.3 — 一次下载，打开本机 API 设置窗口
+
+**Windows 新用户：**下载[一键安装文件 Garmin-Assistant-0.3.3-Install.cmd](https://github.com/1838337544m-droid/Garmin-Assistant/releases/download/v0.3.3/Garmin-Assistant-0.3.3-Install.cmd)，双击运行。它会下载并校验正式安装包；若电脑缺少 Python，会询问是否安装；完成后自动打开本机设置窗口。点击“打开 Garmin 密钥页面”，再将**自己的** Personal API key 填进窗口中的隐藏输入框。密钥不要发到聊天里。安装过程需要网络，Windows 或单位安全策略可能要求确认或阻止脚本。遇到问题见[简易安装与排错](docs/EASY_INSTALL.md#中文版本)。
+
+**只把 GitHub 链接发给普通网页 AI，不会在另一台电脑安装程序。**若使用能操作该电脑的本地 AI，请复制[完整安装指令](docs/INSTALL_WITH_AI.md#中文版本)，由它在那台电脑执行；否则请使用上面的单文件下载。
+
+### 多页训练工作台与两次跑步对比
 
 GitHub Releases 的 Windows 安装包现在包含 [`local-mcp/`](local-mcp/) 的 90 天多页工作台。安装后从开始菜单打开 **Garmin Assistant Daily**，或在已连接的 MCP 对话中说“打开训练日报”；两种入口均启动同一多页页面。首次进入“个人档案”可选择多个长期主项，分别保存目标和赛事，然后在“训练决策”选本次运动。打开页面不会自动同步或生成分析。每位用户使用自己的 Garmin Personal API 密钥，数据保存在本机。
 
@@ -38,12 +44,11 @@ Releases 页面中的 0.3.0 及后续 Windows 安装包包含这套多页工作�
 
 ### Start here — no coding needed
 
-**[Install with AI](docs/INSTALL_WITH_AI.md#english-version)** ·
-**[Download Windows installer](https://github.com/1838337544m-droid/Garmin-Assistant/releases/latest)** ·
+**[Download one-file Windows installer](https://github.com/1838337544m-droid/Garmin-Assistant/releases/download/v0.3.3/Garmin-Assistant-0.3.3-Install.cmd)** ·
+**[Install with a local AI agent](docs/INSTALL_WITH_AI.md#english-version)** ·
 **[Step-by-step setup](docs/EASY_INSTALL.md#english-version)**
 
-With a local AI agent, copy the installation prompt. Otherwise download the release's
-**Windows-Installer.zip**, extract all files and double-click **Install.cmd**.
+Download the release's **Garmin-Assistant-0.3.3-Install.cmd** and double-click it. It downloads and checks the matching installer, then opens the local API setup window. With a local AI agent that can execute on this computer, copy the full installation prompt. Pasting only the repository URL into an ordinary web chat cannot install software on another device.
 The local setup window lets you choose English/中文, enter your key privately and select a client.
 For DeepSeek Flash or V4 Pro, choose **DeepSeek API** in setup and open **Garmin Assistant DeepSeek**. [DeepSeek setup](docs/CLIENTS.md#deepseek-api)
 Internet is required. Ordinary web chats cannot install local software by receiving a prompt.
@@ -166,12 +171,11 @@ See [verification scope](docs/REFERENCES.md) and [self-check records](docs/SELF_
 
 ### 从这里开始：不需要懂代码
 
-**[交给 AI 安装](docs/INSTALL_WITH_AI.md#中文版本)** ·
-**[下载 Windows 安装包](https://github.com/1838337544m-droid/Garmin-Assistant/releases/latest)** ·
+**[下载 Windows 单文件安装器](https://github.com/1838337544m-droid/Garmin-Assistant/releases/download/v0.3.3/Garmin-Assistant-0.3.3-Install.cmd)** ·
+**[交给本机 AI 安装](docs/INSTALL_WITH_AI.md#中文版本)** ·
 **[一步步安装说明](docs/EASY_INSTALL.md#中文版本)**
 
-如果 AI 能操作你的电脑，复制安装指令即可；否则在发布页下载 **Windows-Installer.zip**，
-完整解压后双击 **Install.cmd**。本地窗口会让你选择中文／English、私密输入密钥并选择客户端。
+下载 **Garmin-Assistant-0.3.3-Install.cmd** 并双击，安装完成后会弹出本地设置窗口，让你选择中文／English、私密输入密钥并选择客户端。能够操作**这台电脑**的本机 AI 也可按完整安装指令执行；普通网页 AI 收到仓库链接只会给出提示。
 使用 DeepSeek Flash 或 V4 Pro 时，在设置中选 **DeepSeek API**，然后打开 **Garmin Assistant DeepSeek**。[DeepSeek 接入说明](docs/CLIENTS.md#deepseek-api-接入)
 安装需要联网；普通网页聊天不能只凭收到一段指令就在电脑上安装软件。
 

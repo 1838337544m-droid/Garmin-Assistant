@@ -3,6 +3,11 @@
 
 ## English version
 
+### 0.3.3 — One-file Windows install entry
+
+- Releases now provide one `Garmin-Assistant-0.3.3-Install.cmd` download. It verifies a version-pinned bootstrap and installer ZIP, installs the local app, then opens the existing setup window for private API-key entry.
+- The ZIP and manual paths remain available. The README now explains that pasting a repository URL into an ordinary web chat cannot install on another device.
+
 ### 0.3.2 — Two-run effort comparison
 
 - In the running sport detail, select two recorded runs and optionally save a 0–10 whole-session effort rating for each. A side-by-side view separates Garmin distance and pace from athlete-entered effort, discloses missing data and incomplete sync, and offers one next recording action.
@@ -98,6 +103,11 @@
 ---
 
 ## 中文版本
+
+### 0.3.3 — Windows 单文件安装入口
+
+- Release 新增 `Garmin-Assistant-0.3.3-Install.cmd`：下载并校验同版本启动脚本与安装包，安装后打开本机 API 密钥设置窗口。
+- 保留 ZIP 与手动安装方式；首页说明普通网页聊天收到仓库链接后无法在另一台设备自动安装。
 
 ### 0.3.2 — 两次跑步用力感受对比
 

@@ -43,6 +43,14 @@ def build():
             '这是未签名的脚本安装包，不是签名 EXE 或平台官方插件。若系统／组织策略阻止，请联系管理员或使用手动安装说明，不要关闭安全防护。\n\n'
             'https://github.com/1838337544m-droid/Garmin-Assistant/blob/main/docs/EASY_INSTALL.md\n'
         ).encode('utf-8-sig'))
+    script=(ROOT/'installer'/'Bootstrap.ps1.in').read_text(encoding='utf-8')
+    script=script.replace('@VERSION@',version).replace('@ZIP_SHA256@',hashlib.sha256(target.read_bytes()).hexdigest())
+    script_file=ROOT/'dist'/f'Garmin-Assistant-{version}-Bootstrap.ps1'
+    # Windows PowerShell 5.1 reads non-ASCII scripts reliably with a UTF-8 BOM.
+    script_file.write_bytes(script.encode('utf-8-sig'))
+    command=(ROOT/'installer'/'OneClick.cmd.in').read_text(encoding='utf-8')
+    command=command.replace('@VERSION@',version).replace('@SCRIPT_SHA256@',hashlib.sha256(script_file.read_bytes()).hexdigest())
+    (ROOT/'dist'/f'Garmin-Assistant-{version}-Install.cmd').write_bytes(command.encode('utf-8'))
     print(target.name)
     return target
 

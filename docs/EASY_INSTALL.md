@@ -3,6 +3,12 @@
 
 ## English version
 
+### Recommended — one file on Windows
+
+Open the [latest release](https://github.com/1838337544m-droid/Garmin-Assistant/releases/latest), download **Garmin-Assistant-0.3.3-Install.cmd** from Assets, and double-click it. Keep the console window open while it downloads and verifies the matching release. It then runs the existing installer and opens a **local setup window**. Click **Open Garmin key page** there and enter your own API key in the masked field. Do not paste it into chat. If Python is missing, the installer asks before installing it. Windows or organization security policy may ask for confirmation or block an unsigned script; use the organization's approved process if blocked.
+
+If download or script execution fails, note the displayed error. The ZIP method below remains available. A plain GitHub URL pasted into a web/mobile chat cannot make that chat run software on your device.
+
 ### Option 1 — Install with AI
 
 Copy the [English installation prompt](INSTALL_WITH_AI.md#english-version) into an AI app that
@@ -100,6 +106,12 @@ user-supplied Garmin account has been tested end to end.
 ---
 
 ## 中文版本
+
+### 推荐入口：Windows 下载一个文件
+
+打开[最新版下载页](https://github.com/1838337544m-droid/Garmin-Assistant/releases/latest)，在 Assets 下载 **Garmin-Assistant-0.3.3-Install.cmd**，双击运行并保持窗口打开。它会下载、校验同版本安装包，安装后弹出**本机设置窗口**。点击“**打开 Garmin 密钥页面**”，只在隐藏输入框填写自己的 API 密钥，不要发到聊天里。若缺少 Python，安装器会先询问。Windows 或单位的安全策略可能要求确认或阻止未签名脚本；被阻止时请使用获批准的安装方式。
+
+如果下载或执行失败，记录窗口里的具体错误；下方 ZIP 手动方式仍可使用。把 GitHub 链接发给普通网页／手机 AI，不会使它在那台电脑上执行安装。
 
 ### 入口一：交给 AI 安装
 

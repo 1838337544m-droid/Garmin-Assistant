@@ -1,0 +1,50 @@
+param(
+    [string]$InstallRoot = (Join-Path $env:LOCALAPPDATA 'GarminAssistantAPI-App'),
+    [string]$PythonExecutable = '',
+    [string]$ArchivePath = '',
+    [switch]$SkipSetup,
+    [switch]$SkipShortcuts
+)
+$ErrorActionPreference = 'Stop'
+Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
+Import-Module Microsoft.PowerShell.Archive -ErrorAction Stop
+$version = '@VERSION@'
+$archiveName = "Garmin-Assistant-$version-Windows-Installer.zip"
+$expectedHash = '@ZIP_SHA256@'
+$releaseUrl = 'https://github.com/1838337544m-droid/Garmin-Assistant/releases/download/v@VERSION@/Garmin-Assistant-@VERSION@-Windows-Installer.zip'
+$temporaryRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('GarminAssistant-' + [guid]::NewGuid().ToString('N'))
+
+try {
+    New-Item -ItemType Directory -Path $temporaryRoot -Force | Out-Null
+    $archive = Join-Path $temporaryRoot $archiveName
+    if ($ArchivePath) {
+        Copy-Item -LiteralPath $ArchivePath -Destination $archive
+    } else {
+        Write-Host "Downloading Garmin Assistant v$version / 正在下载佳明助手 v$version"
+        Invoke-WebRequest -Uri $releaseUrl -OutFile $archive -UseBasicParsing
+    }
+    if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expectedHash) {
+        throw 'Installer ZIP checksum mismatch / 安装包校验失败。请重新下载。'
+    }
+    $unpacked = Join-Path $temporaryRoot 'unpacked'
+    Expand-Archive -LiteralPath $archive -DestinationPath $unpacked
+    $installer = Join-Path $unpacked "Garmin-Assistant-$version/Install.ps1"
+    if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
+        throw 'Installer file is missing from the ZIP / 安装包缺少安装脚本。'
+    }
+    & $installer -InstallRoot $InstallRoot -PythonExecutable $PythonExecutable -SkipSetup:$SkipSetup -SkipShortcuts:$SkipShortcuts
+    if ($LASTEXITCODE -ne 0) { throw 'The local installer did not finish / 本机安装未完成。' }
+    Write-Host 'Garmin Assistant installed / 佳明助手已安装。'
+    exit 0
+} catch {
+    Write-Host ('ERROR / 错误: ' + $_.Exception.Message) -ForegroundColor Red
+    Write-Host 'Help / 帮助: https://github.com/1838337544m-droid/Garmin-Assistant/blob/main/docs/EASY_INSTALL.md'
+    exit 1
+} finally {
+    $fullTemporary = [System.IO.Path]::GetFullPath($temporaryRoot)
+    $fullParent = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath())
+    if ($fullTemporary.StartsWith($fullParent, [System.StringComparison]::OrdinalIgnoreCase) -and
+        (Test-Path -LiteralPath $fullTemporary)) {
+        Remove-Item -LiteralPath $fullTemporary -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}

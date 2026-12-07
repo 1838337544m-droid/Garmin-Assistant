@@ -62,7 +62,7 @@ The GitHub release workflow uses the repository-provided GITHUB_TOKEN, not a sto
 
 ## 用户更新
 
-通过 Windows ZIP 安装的用户：下载新版安装包并运行，在设置窗口勾选“替换已有佳明连接条目”，
+通过 Windows 安装器安装的用户：从新版 Release 下载单文件 `Install.cmd` 并运行，在设置窗口勾选“替换已有佳明连接条目”，
 即可将客户端切换到新版运行环境。详见[引导更新说明](EASY_INSTALL.md#中文版本)，下方 Git 命令适用于源码安装。
 
 配置、密钥、数据库和扩展都在个人数据目录，源码更新不覆盖。

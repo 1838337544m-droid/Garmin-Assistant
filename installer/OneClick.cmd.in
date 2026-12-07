@@ -1,0 +1,16 @@
+@echo off
+setlocal
+title Garmin Assistant Installer
+if not exist "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" (
+  echo Windows PowerShell is unavailable on this device.
+  pause
+  exit /b 1
+)
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $path=Join-Path $env:TEMP ('GarminAssistant-Bootstrap-'+[guid]::NewGuid().ToString('N')+'.ps1'); try { Invoke-WebRequest -Uri 'https://github.com/1838337544m-droid/Garmin-Assistant/releases/download/v@VERSION@/Garmin-Assistant-@VERSION@-Bootstrap.ps1' -OutFile $path -UseBasicParsing; $hash=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($path))).Replace('-',''); if ($hash -ne '@SCRIPT_SHA256@') { throw 'Bootstrap checksum mismatch' }; & $path; $result=$LASTEXITCODE } catch { Write-Host ('ERROR: '+$_.Exception.Message) -ForegroundColor Red; $result=1 } finally { Remove-Item -LiteralPath $path -ErrorAction SilentlyContinue }; exit $result"
+if errorlevel 1 (
+  echo.
+  echo Installation did not finish. See the error above.
+  pause
+  exit /b 1
+)
+exit /b 0
