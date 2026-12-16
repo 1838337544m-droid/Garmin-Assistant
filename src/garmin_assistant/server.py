@@ -27,6 +27,8 @@ service = GarminService(DATA / 'cache.sqlite3', OfficialProvider(KEY, DATA / 'be
 training = TrainingWorkflow(service, DATA, settings=settings)
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=True)
 mcp = FastMCP('Garmin 助手（API）版本', instructions=(
+    'For 两次长跑 or comparing runs use garmin_compare_runs, list first and ask which two if ambiguous. Never infer effort from fatigue. For calendar export point to 训练决策 → 导出赛事 or 导出7天复评提醒 (.ics). '
+    'For training explanations distinguish missing evidence from poor recovery. Do not infer recovery from one deep sleep reading, infer clearance beyond approved activity, push pace over conversational effort, treat 80/20 by sessions as minutes, confuse a single run jump with weekly load, or equate consolidation with taper. '
     'DASHBOARD ROUTING: If the user says 打开训练日报, 训练日报, 打开日报, or open training dashboard, call garmin_open_training_dashboard. Open the interactive browser page, never a Markdown/JSON file or Notepad. Opening the dashboard does not sync Garmin and does not generate a report. After the tool succeeds, explain the next steps from its result; never claim data synced or analysis finished just from opening it. If the tool is unavailable in an old session, say so and offer the Start-menu Garmin Assistant Daily entry; do not silently substitute a text report. '
     'FIRST USE: call garmin_welcome before health tools. If language_selection_required=true, display its bilingual welcome and ask 1. 中文 / 2. English; wait for the answer, then call garmin_set_language(zh/en). A first-use number selects language, not a function. Do not auto-pick a language or read health data first. After selection, answer in the saved language. Users can switch any time. MCP cannot independently open a chat; show welcome at first interaction. '
     'After language selection, when goal_selection_required=true, invite the user to choose swimming, cycling or running, then give distance and time. Call garmin_set_goal only with all three explicitly chosen. Goal setup can be skipped. For health and training analysis, first fill the interval since the previous successful sync. The reporting and planning tools already do this. '
@@ -76,6 +78,15 @@ def garmin_open_training_dashboard() -> dict:
                           '在“训练决策”选择本次运动，再手动同步并生成分析',
                           '已保存资料有变化时再修改；打开页面本身不会同步 Garmin'],
             'if_not_visible':'开始菜单搜索 Garmin Assistant Daily，或在设置窗口点“打开训练日报”。'}
+
+
+@mcp.tool(annotations=READ_ONLY)
+@language_guard
+def garmin_compare_runs(first_id: int | None = None, second_id: int | None = None) -> dict:
+    """List saved runs over 90 days, then compare two selected activity IDs including post-run effort. No sync."""
+    from garmin_local.training import TrainingWorkflow as WorkspaceWorkflow
+    from garmin_local.run_comparison import compare_saved
+    return compare_saved(WorkspaceWorkflow(service, DATA), DATA, today(), first_id, second_id)
 
 
 @mcp.tool(annotations=READ_ONLY)

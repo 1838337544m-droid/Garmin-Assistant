@@ -26,6 +26,8 @@ training = TrainingWorkflow(service, DATA, report_folder=ROOT.parent/'reports')
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=True)
 LOCAL_WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
 mcp = FastMCP('garmin_local', instructions=(
+    'For 两次长跑 or comparing runs use garmin_compare_runs, list first and ask which two if ambiguous. Never infer effort from fatigue. For calendar export point to 训练决策 → 导出赛事 or 导出7天复评提醒 (.ics). '
+    'For training explanations distinguish missing evidence from poor recovery. Do not infer recovery from one deep sleep reading, infer clearance beyond approved activity, push pace over conversational effort, treat 80/20 by sessions as minutes, confuse a single run jump with weekly load, or equate consolidation with taper. '
     'When the user says 打开训练日报 or open training dashboard, call garmin_open_training_dashboard. Open the interactive browser page; do not substitute a Markdown file or Notepad. Opening the page does not sync or analyze data. Explain: choose sports and goal, enter symptoms (unknown may remain blank), click 保存选择并生成分析 and view results below. '
     'For every Garmin health/training analysis, first fill the interval since the previous successful sync using garmin_sync_data; garmin_assess_tomorrow already does this. '
     'If last literature search is >=7 days old, refresh research before advice; never claim latest evidence if refresh fails. '
@@ -66,6 +68,13 @@ def garmin_open_training_dashboard() -> dict:
             'message':'已请求打开浏览器训练日报。',
             'next_steps':['先查看上次结果和日期','需要刷新时点击“更新分析”',
                           '运动、目标或身体感受有变化时再展开修改']}
+
+
+@mcp.tool(annotations=READ_ONLY)
+def garmin_compare_runs(first_id: int | None = None, second_id: int | None = None) -> dict:
+    """List saved runs over 90 days, then compare two selected activity IDs including post-run effort. No sync."""
+    from run_comparison import compare_saved
+    return compare_saved(training, DATA, today(), first_id, second_id)
 
 
 @mcp.tool(annotations=READ_ONLY)

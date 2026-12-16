@@ -20,7 +20,7 @@ from sync import local_today
 from workspace import (WorkspacePreferencesError, build_workspace_data,
                        ensure_sport_order, load_workspace_preferences,
                        save_workspace_preferences)
-from run_comparison import build_run_comparison
+from run_comparison import compare_saved
 
 
 from dashboard_page import PAGE
@@ -125,17 +125,8 @@ def make_server(workflow, folder):
                     if (not isinstance(body,dict) or set(body)!={'first_id','second_id'} or
                             any(type(body[key]) is not int or body[key]<=0 for key in body)):
                         raise ValueError()
-                    end=date.fromisoformat(local_today())
-                    start=end-timedelta(days=89)
-                    history=workflow.store.load(start.isoformat(),end.isoformat())
-                    preferences=load_workspace_preferences(folder)
-                    data=build_workspace_data(history,preferences,{},end.isoformat())
-                    activities={row['activity_id']:row for row in data['sports']['running']['activities']
-                                if type(row['activity_id']) is int}
-                    first=activities[body['first_id']]
-                    second=activities[body['second_id']]
-                    sync=(workflow.store.latest() or {}).get('status','unknown')
-                    self.respond(200,build_run_comparison(first,second,sync))
+                    result=compare_saved(workflow,folder,local_today(),body['first_id'],body['second_id'])
+                    self.respond(400 if 'error' in result else 200,result)
                 except (ValueError,TypeError,KeyError,WorkspacePreferencesError):
                     self.respond(400,{'error':'请选择最近 90 天内两条不同的已识别跑步记录。'})
                 return

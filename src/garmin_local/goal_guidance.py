@@ -156,10 +156,14 @@ def build_goal_guidance(profile,sport,defaults,safety,activities,explicit_goal=F
     days={1:[0],2:[0,3],3:[0,2,5],4:[0,2,4,6]}.get(frequency,[])
     race=defaults.get('race_plan') or {}
     race_date=race.get('date') if race.get('enabled') and race.get('sport')=='running' and race.get('date','')>=as_of else None
+    if race_date and start.isoformat() <= race_date <= (start+timedelta(days=6)).isoformat():
+        result['method']='本周含比赛，先核对既有赛前减量方案。以下仅是条件性安排，不能替代个体化减量计划。'
+    else:
+        result['method']+=' 这不是赛前减量计划。'
     for i in range(7):
         day=(start+timedelta(days=i)).isoformat()
         item={'date':day,'kind':'review','minutes':0,'action':'休息或舒适日常活动；复核疼痛、疲劳与睡眠，不补课。'}
-        if blocked:item['action']='恢复/补齐资料并重新评估；当前不安排跑步剂量。'
+        if blocked:item['action']=('资料不足，补齐后复评；当前不安排跑步剂量。' if safety.get('decision')=='insufficient_data' else '按安全筛查结论复评；当前不安排跑步剂量。')
         elif race_date and day>=race_date:item['action']='比赛日或赛后专项复评；不把常规轻松跑替代比赛方案，也不预先安排赛后跑量。'
         elif i in days and per_run>=1:
             item.update(kind='easy',minutes=per_run,action=f'轻松跑 {per_run} 分钟，RPE 2–3/10，保持完整交谈；当天同步与症状复评后才执行。')

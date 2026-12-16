@@ -12,6 +12,7 @@ from .athlete_profile import load_profile
 from .prescription import build_prescription, classify_activity, SESSION_SPORTS
 from uuid import uuid4
 from .report_ui import render_dashboard
+from .review_notes import add_notes
 from .distance_context import distance_context
 from .dashboard_defaults import load_defaults
 from .session_targets import race_context, validate_race
@@ -55,6 +56,8 @@ class TrainingWorkflow:
             history.get('activities',[]),explicit_goal=goal_override is not None)
         for key in ('model_application','classic_models','training_logic','suggested_easy_minutes'):
             result.pop(key,None)
+        result['screening_decision']=result['decision']
+        add_notes(result,history.get('activities',[]))
         result['recommendation']=result['prescription']['session_action']
         result['decision']=result['prescription']['prescription_status']
         result['quality_session_eligible']=result['decision']=='quality_candidate'
@@ -128,7 +131,7 @@ def render_session_report(r):
            f"数据来源：Garmin；分析日期：{r['as_of']}（Asia/Dubai）；同步状态：{r['sync'].get('status','未知')}。",
            '','## 未知与安全边界',f"缺项：{', '.join(r['missing']) or '无已知缺项'}",p['evidence_boundary'],
            p['downgrade_rule'],'明早重新同步并确认症状后再执行；本建议不构成医疗放行。',
-           '','## 项目记录',f"近期同项目记录：{p.get('same_sport_sessions',0)} 次（仅已识别记录）。",'',
+           '','## 项目记录',p.get('session_count_label','近期同项目记录：未统计。'),*p.get('review_notes',[]),'',
            '## 研究与模型',f"检索状态：{r['research']['status']}；上次成功检索：{r['research'].get('checked_on') or '无'}。",
            '现有检索主要覆盖跑步与恢复；骑车、游泳、攀岩专项剂量尚未核验，因此仅提供保守活动方向，不推断专项能力。',
            f"规则来源核验日期：{r['research'].get('rules_reviewed_on')}；候选论文不自动成为规则。"]

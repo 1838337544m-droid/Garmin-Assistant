@@ -14,7 +14,7 @@ ACTIVITY_KEYS = {
 
 
 def classify_activity(activity):
-    key = (activity.get('activityType') or {}).get('typeKey', '')
+    key = (activity.get('activityType') or {}).get('typeKey', '') if isinstance(activity,dict) and isinstance(activity.get('activityType'),dict) else ''
     return ACTIVITY_KEYS.get(key, 'unknown')
 
 
@@ -24,8 +24,8 @@ def build_prescription(profile, session_sport, safety, activities, session_inten
     blocked = safety.get('decision') in {'avoid_running', 'recovery', 'insufficient_data'}
     primary = profile['primary_sport']
     if blocked:
-        return {'prescription_status': 'avoid' if safety.get('decision') == 'avoid_running' else 'recover',
-                'session_action': safety.get('recommendation','停止专项训练并复评。') if safety.get('decision')=='avoid_running' else '明天优先恢复或停止专项训练。',
+        return {'prescription_status': 'avoid' if safety.get('decision') == 'avoid_running' else ('insufficient_data' if safety.get('decision')=='insufficient_data' else 'recover'),
+                'session_action': safety.get('recommendation','停止专项训练并复评。') if safety.get('decision')=='avoid_running' else ('资料不足，无法判断恢复状态。先补齐缺项并重新评估，暂不安排专项训练。' if safety.get('decision')=='insufficient_data' else '明天优先恢复或停止专项训练。'),
                 'capacity_focus': '保护恢复与安全边界。', 'capacity_summary': '共同安全门优先于专项训练。',
                 'dose': '不安排专项强度。', 'downgrade_rule': '任何不适均停止并复评。',
                 'evidence_boundary': '恢复信号不能替代医疗评估。'}

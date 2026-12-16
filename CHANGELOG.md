@@ -3,6 +3,11 @@
 
 ## English version
 
+### 0.3.4 — Calendar export and training interpretation
+
+- Export races and conditional review reminders to ICS from Training Decision. Import manually, no calendar account required.
+- Compare two saved runs from chat. Review session counts, zone coverage, training intensity distribution, race context, recovery and clearance limits.
+
 ### 0.3.3 — One-file Windows install entry
 
 - Releases now provide one `Garmin-Assistant-0.3.3-Install.cmd` download. It verifies a version-pinned bootstrap and installer ZIP, installs the local app, then opens the existing setup window for private API-key entry.
@@ -103,6 +108,12 @@
 ---
 
 ## 中文版本
+
+### 0.3.4 — 外部日历与训练解读
+
+- 在训练决策中选择已保存赛事的项目，导出赛事 ICS。生成有七日安排的跑步报告后可导出复评提醒。手动导入日历，重新导入前请清理旧提醒。
+- 聊天输入“对比两次长跑”，从近 90 天记录中指定两次。工作台展示距离、时长、配速与整堂课自评。
+- 区分资料不足与恢复不足，修正未统计次数，新增 80/20 双口径试算、赛前减量与巩固区别、深睡、距离、谈话强度和伤后许可范围说明。更新后请重新生成分析。
 
 ### 0.3.3 — Windows 单文件安装入口
 
