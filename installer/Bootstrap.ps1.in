@@ -23,7 +23,7 @@ try {
         Write-Host "Downloading Garmin Assistant v$version / 正在下载佳明助手 v$version"
         Invoke-WebRequest -Uri $releaseUrl -OutFile $archive -UseBasicParsing
     }
-    if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expectedHash) {
+    if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($archive))).Replace('-','') -ne $expectedHash) {
         throw 'Installer ZIP checksum mismatch / 安装包校验失败。请重新下载。'
     }
     $unpacked = Join-Path $temporaryRoot 'unpacked'

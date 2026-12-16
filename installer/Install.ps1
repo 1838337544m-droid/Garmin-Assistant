@@ -49,7 +49,7 @@ try {
     $wheels = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter 'garmin_assistant_api-*.whl')
     if ($wheels.Count -ne 1) { throw 'Extract the entire ZIP first. One application wheel must be beside Install.cmd.' }
     $expected = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'WHEEL-SHA256.txt') -Raw).Trim()
-    $actual = (Get-FileHash -LiteralPath $wheels[0].FullName -Algorithm SHA256).Hash
+    $actual = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($wheels[0].FullName))).Replace('-','')
     if ($expected -ne $actual) { throw 'Application checksum failed. Download the release again.' }
     if ($wheels[0].Name -ne "garmin_assistant_api-$version-py3-none-any.whl") { throw 'Installer and application version mismatch.' }
     $pythonPath = Find-Python

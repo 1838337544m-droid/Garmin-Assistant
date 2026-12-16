@@ -3,6 +3,10 @@
 
 ## English version
 
+### 0.3.5 — Windows installer compatibility
+
+- Verify the archive and wheel with .NET SHA-256 even when Get-FileHash is unavailable. Includes all 0.3.4 changes.
+
 ### 0.3.4 — Calendar export and training interpretation
 
 - Export races and conditional review reminders to ICS from Training Decision. Import manually, no calendar account required.
@@ -108,6 +112,10 @@
 ---
 
 ## 中文版本
+
+### 0.3.5 — Windows 安装兼容性
+
+- 通过 .NET 校验安装包和程序文件的 SHA-256，兼容缺少 Get-FileHash 的环境。包含 0.3.4 全部功能。
 
 ### 0.3.4 — 外部日历与训练解读
 
