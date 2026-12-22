@@ -1,6 +1,10 @@
 # Changelog | 更新记录
 [English version](#english-version) | [中文版本](#中文版本)
 
+## 0.3.10 — Sharp connection previews
+
+Renders preview titles and charts directly in the browser and preserves the mountain artwork without lossy recompression.
+
 ## 0.3.9 — Alpine header and background
 
 Restores the mountain mark, local connection label and preview badge. Softens the bottom landscape and improves text size.
