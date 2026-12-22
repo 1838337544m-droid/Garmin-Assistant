@@ -1,6 +1,10 @@
 # Changelog | 更新记录
 [English version](#english-version) | [中文版本](#中文版本)
 
+## 0.3.7 — Alpine connection workspace
+
+Includes the approved offline alpine illustrations, sport preview cards and responsive browser connection form.
+
 ## 0.3.6 — Browser connection page
 
 Open the local connection page after installation. Enter a Garmin key or use the saved connection, synchronize and open the training workspace. Switching keys starts a separate local dashboard history. Restart the MCP client after switching accounts.
