@@ -1,6 +1,10 @@
 # Changelog | 更新记录
 [English version](#english-version) | [中文版本](#中文版本)
 
+## 0.3.9 — Alpine header and background
+
+Restores the mountain mark, local connection label and preview badge. Softens the bottom landscape and improves text size.
+
 ## 0.3.8 — Connection page layout
 
 Restores the continuous alpine backdrop, preview placement and centered controls from the approved design.
