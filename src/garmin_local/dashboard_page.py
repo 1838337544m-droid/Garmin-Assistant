@@ -20,9 +20,9 @@ label{display:block;font-size:11px;font-weight:650;color:#4e6257;margin:10px 0}i
 @media(max-width:1050px){.shell{grid-template-columns:190px minmax(0,1fr)}.content{padding:26px 23px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){body{width:100%;overflow-x:hidden}.shell,.content,.screen{width:100%;min-width:0;max-width:100%}.pagehead>div{min-width:0}.panel,.hero-inner{min-width:0;overflow-wrap:anywhere}.topbar{height:60px;padding:0 15px;min-width:0;overflow:hidden}.pagehead{flex-wrap:wrap;align-items:flex-start}.date-label{white-space:normal;margin-left:auto}.wordmark small{display:none}.top-actions{flex-shrink:0}.sync-chip{display:none}.shell{display:block;min-height:calc(100vh - 60px)}.sidebar{position:sticky;top:60px;height:auto;padding:7px 10px;z-index:9;overflow:auto}.side-kicker,.side-bottom{display:none}.nav{display:flex;gap:4px;min-width:max-content}.nav button .ico{font-size:13px;width:auto}.content{padding:21px 14px 40px}.pagehead{align-items:flex-start}.pagehead h1{font-size:22px}.date-label{font-size:10px}.grid.two,.grid.three,.run-compare-grid{grid-template-columns:1fr}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:20px}.hero h2{font-size:20px}.panel{padding:16px}.stat{min-height:87px}.stat strong{font-size:21px}.formgrid.three{grid-template-columns:1fr 1fr}.activity-row{grid-template-columns:60px minmax(0,1fr) auto;gap:8px}.activity-name{font-size:11px}.activity-value{font-size:10px}.metricgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.wordmark{font-size:12px}.top-actions .btn{padding:8px 9px;font-size:11px}.grid.four{gap:9px}.stat{padding:12px}.metricgrid{grid-template-columns:1fr}.formgrid,.formgrid.three{grid-template-columns:1fr}.hero-actions .btn{font-size:11px;padding:9px 11px}}
-</style>
+#connectionGate[open]{position:fixed;inset:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;border:0;display:grid;place-items:center;background:#eceef3;color:#272137}#connectionGate header,.sample{position:absolute;top:24px}#connectionGate header{left:4%;font-weight:750}.sample{right:4%}.orbit{position:absolute;inset:16% 4%;display:grid;grid-template-columns:1fr 1fr;align-content:space-around;justify-items:start;pointer-events:none}.orbit span{background:#ffffff70;color:#666077;padding:22px;border:1px solid white;border-radius:12px;width:19vw}.orbit span:nth-child(even){justify-self:end;transform:rotate(2deg)}.connection-card{position:relative;width:min(440px,92vw);box-sizing:border-box;padding:34px;background:#ffffffb8;backdrop-filter:blur(14px);border:1px solid white;border-radius:16px;box-shadow:0 12px 42px #43395818}.connection-card h1{font-size:27px}.connection-card button{background:#8558d6;color:white;padding:12px;border:0;border-radius:8px;width:100%;font-weight:650}.connection-card a{color:#61419b}@media(max-width:750px){.orbit{display:none}.sample{display:none}}</style>
 </head>
-<body>
+<body><dialog id="connectionGate" aria-labelledby="connectionTitle"><header>GARMIN ASSISTANT</header><div class="orbit" aria-hidden="true"><span>个人档案</span><span>赛事计划</span><span>运动数据</span><span>7 日训练安排</span><span>恢复趋势</span><span>90 日数据趋势</span></div><small class="sample">周围卡片为示意数据</small><section class="connection-card"><h1 id="connectionTitle">连接你的 Garmin</h1><p>确认连接后，同步最新数据并进入训练工作台。</p><p id="savedStatus"></p><details id="keyEditor"><summary>更换 API</summary><label>Garmin Personal API 密钥<input type="password" autocomplete="off" id="newKey"></label></details><button id="enterWorkspace" type="button">进入并同步</button><p id="connectionMessage" role="status"></p><a href="https://connect.garmin.com/app/settings/personalApiToken" target="_blank" rel="noreferrer">了解如何获取 API 密钥</a></section></dialog>
 <header class="topbar"><div class="wordmark"><span class="mark">G</span><div>训练工作台<small>GARMIN · PERSONAL TRAINING</small></div></div><div class="top-actions"><span class="sync-chip" id="syncBadge">读取本机记录中</span><button class="btn" id="syncButton">同步近 90 天</button></div></header>
 <div class="shell"><aside class="sidebar"><div class="side-kicker">WORKSPACE</div><nav class="nav" aria-label="工作台导航"><button class="active" data-page="today"><span class="ico">◈</span>今日</button><button data-page="sports"><span class="ico">⌁</span>运动</button><button data-page="capacity"><span class="ico">⌗</span>身体素质</button><button data-page="decision"><span class="ico">↗</span>训练决策</button><button data-page="profile"><span class="ico">◉</span>个人档案</button><button data-page="energy"><span class="ico">⌬</span>营养能量</button></nav><div class="side-bottom"><strong>90 天个人趋势</strong>数据只保存在本机。打开页面不会自动同步或生成训练建议。</div></aside>
 <main class="content">
@@ -193,6 +193,30 @@ async function loadWorkspace(){const res=await api('/workspace');if(!res.ok)thro
 async function loadLatest(){const res=await api('/latest');if(res.ok&&res.data.has_result)latest=res.data;else latest=null;}
 async function refreshWorkspace(){const button=document.getElementById('syncButton');button.disabled=true;button.textContent='同步中…';const res=await api('/sync',{method:'POST',headers,body:'{}'});button.disabled=false;button.textContent=matchMedia('(max-width:760px)').matches?'同步':'同步近 90 天';if(!res.ok){showToast(res.data.error||'同步失败','amber');return;}await loadWorkspace();if(activePage==='today')renderToday();if(activePage==='sports')renderSports();if(activePage==='capacity')renderCapacity();showToast(res.data.sync?.status==='ok'?'Garmin 90 天历史已更新。':'同步有缺项；请检查同步结果与数据覆盖。',res.data.sync?.status==='ok'?'':'amber');}
 document.getElementById('syncButton').onclick=refreshWorkspace;
-async function boot(){try{await loadWorkspace();await loadLatest();renderToday();document.getElementById('syncBadge').textContent=workspace.coverage.sync?.status==='ok'?'本机数据已就绪 · 页面打开不自动同步':'本机历史尚未完整同步';}catch(e){document.getElementById('page-today').innerHTML=`<div class="pagehead"><div><div class="eyebrow">LOCAL WORKSPACE</div><h1>训练工作台</h1></div></div><section class="panel empty"><strong>本机页面暂时无法读取</strong>${esc(e.message)}。关闭并重新从 MCP 打开训练日报。</section>`;}}
+async function openWorkspace(){try{await loadWorkspace();await loadLatest();renderToday();document.getElementById('syncBadge').textContent=workspace.coverage.sync?.status==='ok'?'本机数据已就绪 · 页面打开不自动同步':'本机历史尚未完整同步';}catch(e){document.getElementById('page-today').innerHTML=`<div class="pagehead"><div><div class="eyebrow">LOCAL WORKSPACE</div><h1>训练工作台</h1></div></div><section class="panel empty"><strong>本机页面暂时无法读取</strong>${esc(e.message)}。关闭并重新从 MCP 打开训练日报。</section>`;}}
+async function boot(){
+const gate=document.getElementById('connectionGate');
+gate.showModal();
+gate.oncancel=event=>event.preventDefault();
+const editor=document.getElementById('keyEditor'),input=document.getElementById('newKey');
+const state=await api('/connection');
+editor.open=!state.data.saved;
+document.getElementById('savedStatus').textContent=state.data.saved?'已保存连接 · 密钥已保存在本机':'首次连接，请填写 API 密钥';
+document.getElementById('enterWorkspace').onclick=async event=>{
+ const button=event.currentTarget,message=document.getElementById('connectionMessage');
+ button.disabled=true;
+ message.textContent='正在同步 Garmin 数据…';
+ try{
+  const replace=editor.open;
+  if(replace&&!input.value.trim())throw Error();
+  const response=await api(replace?'/connect':'/sync',{method:'POST',body:JSON.stringify(replace?{key:input.value.trim()}:{})});
+  if(!response.ok||response.data.sync?.status!=='ok')throw Error();
+  input.value='';
+  await openWorkspace();
+  gate.close();
+ }catch{message.textContent='同步未完成，请检查连接后重试。';}
+ finally{button.disabled=false;}
+};
+}
 boot();
 </script></body></html>'''

@@ -52,7 +52,7 @@ def main():
             from garmin_local.dashboard import run
             from garmin_local.training import TrainingWorkflow
             from .server import service, DATA
-            run(TrainingWorkflow(service,DATA),DATA)
+            run(TrainingWorkflow(service,DATA),settings.data_dir)
             return
         if args.command=='serve':
             from .server import run

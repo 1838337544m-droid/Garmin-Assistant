@@ -1,6 +1,12 @@
 # Changelog | 更新记录
 [English version](#english-version) | [中文版本](#中文版本)
 
+## 0.3.6 — Browser connection page
+
+Open the local connection page after installation. Enter a Garmin key or use the saved connection, synchronize and open the training workspace. Switching keys starts a separate local dashboard history. Restart the MCP client after switching accounts.
+
+安装后在浏览器输入密钥或沿用已有连接，同步后进入工作台。更换密钥会建立独立的本地记录。切换后重启 MCP 客户端以使用新连接。
+
 ## English version
 
 ### 0.3.5 — Windows installer compatibility

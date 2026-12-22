@@ -100,7 +100,7 @@ try {
                 $venvPython '-m garmin_assistant deepseek' $versionDir
         }
         # This is an interactive setup window explicitly opened by the user.
-        & $venvPython -m garmin_assistant setup
+        & $venvPython -m garmin_assistant dashboard
         if ($LASTEXITCODE -ne 0) { throw 'Setup window could not start. Check Tcl/Tk and the installation guide.' }
     }
     exit 0

@@ -31,7 +31,7 @@ class OfficialProvider:
     def __call__(self, kind, params):
         from garmin_personal_api import GarminPersonalApiClient, PersonalApiAuthenticator
         from garmin_personal_api.errors import HttpError
-        key = (os.environ['GARMIN_PERSONAL_API_KEY'] if 'GARMIN_PERSONAL_API_KEY' in os.environ
+        key = (os.environ['GARMIN_PERSONAL_API_KEY'] if 'GARMIN_PERSONAL_API_KEY' in os.environ and self.key_file.parent.parent.name != 'dashboard-accounts'
                else self.key_file.read_text(encoding='utf-8-sig')).strip()
         if not key or any(c.isspace() for c in key):
             raise ValueError('Key file must contain exactly one API key')

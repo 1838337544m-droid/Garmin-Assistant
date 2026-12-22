@@ -1,5 +1,7 @@
 # Copyright (c) 2026 1838337544m-droid. All rights reserved.
 """Loopback-only interactive dashboard with per-launch authorization."""
+import os
+import uuid
 import json
 import secrets
 import threading
@@ -28,6 +30,16 @@ from dashboard_page import PAGE
 
 def make_server(workflow, folder):
     folder=Path(folder)
+    base_folder=folder
+    pointer=folder/'dashboard-account'
+    def account_workflow(account_folder):
+        provider=type(workflow.service.fetch)(account_folder/'api-key',account_folder/'bearer-token.json')
+        service=type(workflow.service)(account_folder/'cache.sqlite3',provider)
+        return type(workflow)(service,account_folder)
+    if pointer.is_file():
+        account_id=uuid.UUID(pointer.read_text(encoding='ascii'))
+        folder=base_folder/'dashboard-accounts'/account_id.hex
+        workflow=account_workflow(folder)
     token=secrets.token_urlsafe(32)
     lock=threading.Lock()
     progress={'phase':'idle','message':''}
@@ -63,6 +75,9 @@ def make_server(workflow, folder):
                 return self.respond(403,{'error':'请使用启动时打开的页面。'})
             if route=='/':
                 return self.respond(200,PAGE,True)
+            if route=='/connection':
+                key_file=getattr(getattr(getattr(workflow,'service',None),'fetch',None),'key_file',None)
+                return self.respond(200,{'saved':bool(key_file and key_file.is_file())})
             if route=='/progress':
                 return self.respond(200,dict(progress))
             if route=='/latest':
@@ -110,6 +125,7 @@ def make_server(workflow, folder):
             self.respond(404,{'error':'页面不存在'})
 
         def do_POST(self):
+            nonlocal workflow,folder
             if not self.authorized():
                 return self.respond(403,{'error':'页面授权已失效，请重新打开日报。'})
             if urlsplit(self.path).path=='/close':
@@ -117,6 +133,38 @@ def make_server(workflow, folder):
                 threading.Thread(target=self.server.shutdown,daemon=True).start()
                 return
             route=urlsplit(self.path).path
+            if route=='/connect':
+                if not lock.acquire(blocking=False):
+                    return self.respond(409,{'error':'请等待当前同步完成。'})
+                candidate=None
+                try:
+                    size=int(self.headers.get('Content-Length','0'))
+                    if not 0<size<=8192: raise ValueError()
+                    key=json.loads(self.rfile.read(size))['key'].strip()
+                    if not key or any(c.isspace() for c in key): raise ValueError()
+                    ident=uuid.uuid4().hex
+                    candidate=base_folder/'dashboard-accounts'/ident
+                    candidate.mkdir(mode=0o700,parents=True)
+                    with (candidate/'api-key').open('x',encoding='utf8') as stream:
+                        stream.write(key)
+                    (candidate/'api-key').chmod(0o600)
+                    next_workflow=account_workflow(candidate)
+                    result=next_workflow.sync(days=93)
+                    if result.get('status')!='ok':
+                        return self.respond(400,{'error':'新连接同步失败，请检查密钥及网络后重试。'})
+                    pending=pointer.with_suffix('.'+ident)
+                    pending.write_text(ident,encoding='ascii')
+                    os.replace(pending,pointer)
+                    workflow,folder=next_workflow,candidate
+                    candidate=None
+                    return self.respond(200,{'sync':{'status':'ok'}})
+                except Exception:
+                    return self.respond(400,{'error':'未能保存新连接。'})
+                finally:
+                    if candidate is not None:
+                        import shutil
+                        shutil.rmtree(candidate,ignore_errors=True)
+                    lock.release()
             if route=='/run-comparison':
                 try:
                     size=int(self.headers.get('Content-Length','0'))

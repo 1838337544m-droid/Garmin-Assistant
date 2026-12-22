@@ -22,6 +22,11 @@ logging.getLogger('garmin_personal_api').setLevel(logging.WARNING)
 settings = load_settings()
 DATA = settings.data_dir
 KEY = settings.key_file
+account_pointer = DATA / 'dashboard-account'
+if account_pointer.is_file():
+    from uuid import UUID
+    DATA = DATA / 'dashboard-accounts' / UUID(account_pointer.read_text(encoding='ascii')).hex
+    KEY = DATA / 'api-key'
 menu_store = MenuStore(DATA/'menu-preferences.json')
 service = GarminService(DATA / 'cache.sqlite3', OfficialProvider(KEY, DATA / 'bearer-token.json'))
 training = TrainingWorkflow(service, DATA, settings=settings)
