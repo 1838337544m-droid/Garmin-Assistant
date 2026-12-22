@@ -62,8 +62,8 @@ label{display:block;font-size:11px;font-weight:650;color:#4e6257;margin:10px 0}i
 .alpine-mist::after{opacity:.68;animation-duration:32s;animation-delay:-11s;animation-direction:alternate-reverse}
 @keyframes mist-drift{from{transform:translate(-15%,-3%)}to{transform:translate(15%,3%)}}
 .preview{pointer-events:auto;transition:translate .2s ease,scale .16s ease,background-color .2s ease,box-shadow .2s ease;cursor:default}
-.preview:hover{translate:0 -3px;background:#ffffffdd;box-shadow:0 12px 30px #62528220}
-.preview:active,.preview.touched{translate:0 0;scale:.975;background:#eee7fb}
+.preview:hover{translate:0 -9px;scale:1.045;background:#fffffff0;box-shadow:0 18px 38px #62528238;z-index:1}
+.preview:active,.preview.touched{translate:0 2px;scale:.95;background:#e7dcfa;box-shadow:0 4px 14px #62528235}
 .preview h2{display:flex;gap:8px;align-items:center}
 .preview h2 i{font-style:normal;font-size:1.08em;color:#7661aa}
 .preview-person{display:flex;align-items:center;gap:11px;margin-top:10px}
@@ -76,6 +76,9 @@ label{display:block;font-size:11px;font-weight:650;color:#4e6257;margin:10px 0}i
 .preview-combo{position:relative}.preview-combo .preview-bars{position:absolute;inset:auto 0 0;opacity:.5}.preview-combo .preview-bars i,.p3 .preview-bars i{max-width:none}
 .p3 .preview-bars,.p6 .preview-bars{margin-top:7px}.preview-week{font-size:11px;word-spacing:clamp(5px,1.1vw,18px);color:#5a5370}
 @media(prefers-reduced-motion:reduce){.alpine-mist::before,.alpine-mist::after{animation:none}.preview{transition:none}}
+
+body{--canvas:#eef0f8;--paper:#fbfaff;--ink:#302541;--muted:#665d76;--line:#e0d9ec;--forest:#523586;--forest2:#6845a0;--lime:#f0e4ff;--teal:#7654ad;--soft:#f1ebfa;--shadow:0 10px 28px #5b447014}
+.sidebar{background:#4b3274}.nav button.active{background:#62468e}.nav button,.nav button .ico,.side-kicker,.side-bottom{color:#e6daf8}.topbar{background:#faf9ff}.hero{background:linear-gradient(124deg,#46316d,#614689)}.hero p{color:#eee5f8}.hero .btn{color:#462b71}.metricline{stroke:#8059b9}.dot{fill:#8059b9}.bars rect{fill:#c7b7e2}
 </style>
 </head>
 <body><dialog id="connectionGate" aria-labelledby="connectionTitle"><header><i class="alpine-mark" aria-hidden="true"></i>GARMIN ASSISTANT</header><div class="local-connection">本地连接</div><div class="alpine-mist" aria-hidden="true"></div><div class="orbit" aria-hidden="true"><article class="preview p0"><h2><i>♙</i>个人档案</h2><div class="preview-person"><i class="preview-avatar"></i><dl><div><dt>运动生涯</dt><dd>3 年</dd></div><div><dt>主要运动</dt><dd>跑步</dd></div></dl></div></article><article class="preview p1"><h2><i>⚑</i>赛事计划</h2><div class="preview-timeline"><i></i><i></i><i></i></div><p class="preview-caption">下一场赛事 · 6 周后</p></article><article class="preview p2"><h2><i>↗</i>运动数据</h2><div class="preview-sports"><span>跑步</span><span>骑行</span><span>游泳</span><span>攀岩</span></div><div class="preview-combo"><svg class="preview-line" viewBox="0 0 220 52" preserveAspectRatio="none"><path d="M0 39 C25 48 39 8 61 20 S85 36 110 19 S136 14 151 26 S191 24 220 10"/></svg><div class="preview-bars"><i style="--h:28%"></i><i style="--h:58%"></i><i style="--h:34%"></i><i style="--h:53%"></i><i style="--h:40%"></i><i style="--h:64%"></i><i style="--h:76%"></i><i style="--h:55%"></i><i style="--h:84%"></i></div></div></article><article class="preview p3"><h2><i>▦</i>7 日训练安排</h2><div class="preview-bars"><i style="--h:24%"></i><i style="--h:55%"></i><i style="--h:25%"></i><i style="--h:44%"></i><i style="--h:70%"></i><i style="--h:40%"></i><i style="--h:54%"></i></div><div class="preview-week">一 二 三 四 五 六 日</div></article><article class="preview p4"><h2><i>◎</i>训练决策</h2><svg class="preview-line" viewBox="0 0 220 52" preserveAspectRatio="none"><path d="M0 48 C26 34 44 12 65 23 S91 30 112 16 S147 30 173 14 S201 18 220 4"/></svg></article><article class="preview p5"><h2><i>▥</i>90 日数据趋势</h2><svg class="preview-line" viewBox="0 0 220 52" preserveAspectRatio="none"><path d="M0 47 C25 37 28 29 48 30 S72 33 100 22 S132 30 164 17 S190 21 220 6"/></svg></article><article class="preview p6"><h2><i>♡</i>恢复趋势</h2><div class="preview-bars"><i style="--h:31%"></i><i style="--h:40%"></i><i style="--h:52%"></i><i style="--h:47%"></i><i style="--h:64%"></i><i style="--h:70%"></i><i style="--h:83%"></i></div></article><article class="preview p7"><h2><i>↔</i>跑步对比</h2><svg class="preview-line" viewBox="0 0 220 52" preserveAspectRatio="none"><path d="M0 39 C27 19 47 9 80 23 S111 40 146 24 S185 31 220 19"/><path class="comparison" d="M0 29 C28 47 50 15 82 19 S120 32 153 34 S190 12 220 29"/></svg></article></div><small class="sample">周围卡片为示意数据</small><section class="connection-card"><h1 id="connectionTitle">连接你的 Garmin</h1><p>确认连接后，同步最新数据并进入训练工作台。</p><p id="savedStatus"></p><button id="enterWorkspace" type="button">进入并同步</button><details id="keyEditor"><summary>更换 API</summary><label>Garmin Personal API 密钥<input type="password" autocomplete="off" id="newKey"></label></details><p id="connectionMessage" role="status"></p><a href="https://connect.garmin.com/app/settings/personalApiToken" target="_blank" rel="noreferrer">了解如何获取 API 密钥</a></section></dialog>
@@ -261,6 +264,12 @@ for(const card of gate.querySelectorAll('.preview')){
 }
 gate.oncancel=event=>event.preventDefault();
 const editor=document.getElementById('keyEditor'),input=document.getElementById('newKey');
+input.addEventListener('keydown',event=>{
+ if(event.key==='Enter'&&!document.getElementById('enterWorkspace').disabled){
+  event.preventDefault();
+  document.getElementById('enterWorkspace').click();
+ }
+});
 const state=await api('/connection');
 editor.open=!state.data.saved;
 document.getElementById('savedStatus').textContent=state.data.saved?'已保存连接 · 密钥已保存在本机':'首次连接，请填写 API 密钥';
@@ -270,7 +279,7 @@ document.getElementById('enterWorkspace').onclick=async event=>{
  message.textContent='正在同步 Garmin 数据…';
  try{
   const replace=editor.open;
-  if(replace&&!input.value.trim())throw Error();
+  if(replace&&!input.value.trim()){message.textContent='请粘贴 Garmin API 密钥。';input.focus();return;}
   const response=await api(replace?'/connect':'/sync',{method:'POST',body:JSON.stringify(replace?{key:input.value.trim()}:{})});
   if(!response.ok||response.data.sync?.status!=='ok')throw Error();
   input.value='';
