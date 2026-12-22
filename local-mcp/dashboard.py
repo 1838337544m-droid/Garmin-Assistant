@@ -1,6 +1,5 @@
 # Copyright (c) 2026 1838337544m-droid. All rights reserved.
 """Loopback-only interactive dashboard with per-launch authorization."""
-import os
 import uuid
 import json
 import secrets
@@ -26,10 +25,11 @@ from run_comparison import compare_saved
 
 
 from dashboard_page import PAGE
+from research import replace_local_file
 
 
 def make_server(workflow, folder):
-    folder=Path(folder)
+    folder=Path(folder).resolve()
     base_folder=folder
     pointer=folder/'dashboard-account'
     def account_workflow(account_folder):
@@ -153,8 +153,11 @@ def make_server(workflow, folder):
                     if result.get('status')!='ok':
                         return self.respond(400,{'error':'新连接同步失败，请检查密钥及网络后重试。'})
                     pending=pointer.with_suffix('.'+ident)
-                    pending.write_text(ident,encoding='ascii')
-                    os.replace(pending,pointer)
+                    try:
+                        pending.write_text(ident,encoding='ascii')
+                        replace_local_file(pending,pointer)
+                    finally:
+                        pending.unlink(missing_ok=True)
                     workflow,folder=next_workflow,candidate
                     candidate=None
                     return self.respond(200,{'sync':{'status':'ok'}})

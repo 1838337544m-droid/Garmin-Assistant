@@ -1,6 +1,10 @@
 # Changelog | 更新记录
 [English version](#english-version) | [中文版本](#中文版本)
 
+## 0.3.16 — Windows account persistence
+
+Fixes saving the active dashboard account when Windows redirects local application files across volumes.
+
 ## 0.3.15 — Distinct alpine previews
 
 Restores the individual preview layouts and adds mountain mist and press feedback. Reduced-motion preferences are respected.
