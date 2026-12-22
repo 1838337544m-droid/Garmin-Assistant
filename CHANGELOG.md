@@ -1,6 +1,10 @@
 # Changelog | 更新记录
 [English version](#english-version) | [中文版本](#中文版本)
 
+## 0.3.11 — Distinct alpine previews
+
+Restores the individual preview layouts and adds mountain mist and press feedback. Reduced-motion preferences are respected.
+
 ## 0.3.10 — Sharp connection previews
 
 Renders preview titles and charts directly in the browser and preserves the mountain artwork without lossy recompression.
