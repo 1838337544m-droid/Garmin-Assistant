@@ -1,6 +1,10 @@
 # Changelog | 更新记录
 [English version](#english-version) | [中文版本](#中文版本)
 
+## 0.3.17 — Unified training workspace
+
+Shares the alpine glass design across six views and improves the home layout, charts and mobile navigation.
+
 ## 0.3.16 — Windows account persistence
 
 Fixes saving the active dashboard account when Windows redirects local application files across volumes.
