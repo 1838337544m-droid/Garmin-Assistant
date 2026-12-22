@@ -53,10 +53,13 @@ label{display:block;font-size:11px;font-weight:650;color:#4e6257;margin:10px 0}i
 .p6{left:13%;top:73%;width:17%;transform:rotate(-2deg)}.p7{right:8%;top:70%;width:19%;transform:rotate(2deg)}
 @media(max-width:950px),(max-height:670px){#connectionGate .orbit,#connectionGate .sample{display:none}.connection-card{width:min(440px,92vw)}}
 
-.alpine-mist{position:absolute;inset:auto 0 0;height:19%;overflow:hidden;pointer-events:none}
-.alpine-mist::before,.alpine-mist::after{content:'';position:absolute;inset:10% -32% -15%;background:radial-gradient(ellipse at 32% 68%,#ffffffa0 0%,transparent 28%),radial-gradient(ellipse at 63% 55%,#ffffff86 0%,transparent 27%);animation:mist-drift 28s ease-in-out infinite alternate}
-.alpine-mist::after{opacity:.66;animation-duration:41s;animation-direction:alternate-reverse}
-@keyframes mist-drift{from{transform:translateX(-10%) translateY(8%)}to{transform:translateX(12%) translateY(-6%)}}
+/* Keep the mountain artwork below the moving fog and the controls above it. */
+#connectionGate[open]::before{z-index:0}
+.alpine-mist{position:absolute;inset:auto 0 0;height:22%;overflow:hidden;pointer-events:none;z-index:1}
+#connectionGate .orbit,.connection-card,.local-connection,#connectionGate .sample{z-index:2}
+.alpine-mist::before,.alpine-mist::after{content:'';position:absolute;inset:0 -20% -10%;background:radial-gradient(ellipse 21% 21% at 29% 62%,rgba(255,255,255,.96) 0%,rgba(247,249,255,.72) 44%,transparent 100%),radial-gradient(ellipse 24% 13% at 67% 76%,rgba(255,255,255,.90) 0%,rgba(240,244,255,.64) 46%,transparent 100%);animation:mist-drift 18s ease-in-out infinite alternate;animation-delay:-4s}
+.alpine-mist::after{opacity:.78;animation-duration:26s;animation-delay:-11s;animation-direction:alternate-reverse}
+@keyframes mist-drift{from{transform:translate(-17%,-12%)}to{transform:translate(17%,7%)}}
 .preview{pointer-events:auto;transition:translate .2s ease,scale .16s ease,background-color .2s ease,box-shadow .2s ease;cursor:default}
 .preview:hover{translate:0 -3px;background:#ffffffdd;box-shadow:0 12px 30px #62528220}
 .preview:active,.preview.touched{translate:0 0;scale:.975;background:#eee7fb}
