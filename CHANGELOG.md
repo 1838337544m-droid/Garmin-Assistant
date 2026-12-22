@@ -1,6 +1,10 @@
 # Changelog | 更新记录
 [English version](#english-version) | [中文版本](#中文版本)
 
+## 0.3.8 — Connection page layout
+
+Restores the continuous alpine backdrop, preview placement and centered controls from the approved design.
+
 ## 0.3.7 — Alpine connection workspace
 
 Includes the approved offline alpine illustrations, sport preview cards and responsive browser connection form.
