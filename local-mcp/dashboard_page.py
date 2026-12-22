@@ -55,11 +55,12 @@ label{display:block;font-size:11px;font-weight:650;color:#4e6257;margin:10px 0}i
 
 /* Keep the mountain artwork below the moving fog and the controls above it. */
 #connectionGate[open]::before{z-index:0}
-.alpine-mist{position:absolute;inset:auto 0 0;height:22%;overflow:hidden;pointer-events:none;z-index:1}
-#connectionGate .orbit,.connection-card,.local-connection,#connectionGate .sample{z-index:2}
-.alpine-mist::before,.alpine-mist::after{content:'';position:absolute;inset:0 -20% -10%;background:radial-gradient(ellipse 21% 21% at 29% 62%,rgba(255,255,255,.96) 0%,rgba(247,249,255,.72) 44%,transparent 100%),radial-gradient(ellipse 24% 13% at 67% 76%,rgba(255,255,255,.90) 0%,rgba(240,244,255,.64) 46%,transparent 100%);animation:mist-drift 18s ease-in-out infinite alternate;animation-delay:-4s}
-.alpine-mist::after{opacity:.78;animation-duration:26s;animation-delay:-11s;animation-direction:alternate-reverse}
-@keyframes mist-drift{from{transform:translate(-17%,-12%)}to{transform:translate(17%,7%)}}
+#connectionGate header,.local-connection,#connectionGate .sample{z-index:3}
+.alpine-mist{position:absolute;inset:110px 0 0;overflow:hidden;pointer-events:none;z-index:1;mask-image:linear-gradient(transparent,#000 12%)}
+#connectionGate .orbit,.connection-card{z-index:2}
+.alpine-mist::before,.alpine-mist::after{content:'';position:absolute;inset:0 -24%;background:radial-gradient(ellipse 31% 7% at 36% 47%,rgba(255,255,255,.92),rgba(250,251,255,.54) 57%,transparent),radial-gradient(ellipse 36% 9% at 61% 62%,rgba(255,255,255,.80),rgba(244,247,255,.48) 58%,transparent),radial-gradient(ellipse 28% 9% at 48% 88%,rgba(255,255,255,.92),transparent);animation:mist-drift 23s ease-in-out infinite alternate;animation-delay:-4s}
+.alpine-mist::after{opacity:.68;animation-duration:32s;animation-delay:-11s;animation-direction:alternate-reverse}
+@keyframes mist-drift{from{transform:translate(-15%,-3%)}to{transform:translate(15%,3%)}}
 .preview{pointer-events:auto;transition:translate .2s ease,scale .16s ease,background-color .2s ease,box-shadow .2s ease;cursor:default}
 .preview:hover{translate:0 -3px;background:#ffffffdd;box-shadow:0 12px 30px #62528220}
 .preview:active,.preview.touched{translate:0 0;scale:.975;background:#eee7fb}
